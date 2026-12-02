@@ -12,6 +12,7 @@ export default defineConfig({
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
     ['link', { href: 'https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap', rel: 'stylesheet' }],
+    ['meta', { name: 'google-site-verification', content: 'MjSYSLZBMJL41aJfzFTW1eP8jC65mJ6yYx6e_9-Neq8'}],
     ['meta', { name: 'theme-color', content: '#2563eb' }],
     ['meta', { property: 'og:title', content: 'QuickLook — Instant File Previews for Windows' }],
     ['meta', { property: 'og:description', content: 'Bring macOS Quick Look to Windows. Press Space to instantly preview images, videos, PDFs, code, and 300+ file formats — no app needed.' }],
