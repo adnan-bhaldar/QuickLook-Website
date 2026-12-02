@@ -11,6 +11,20 @@ export default defineConfig({
     hostname: 'https://quicklookapp.vercel.app',
   },
 
+  // Adds <link rel="canonical"> to every page so Google knows the one true URL
+  transformPageData(pageData) {
+    const path = pageData.relativePath
+      .replace(/(^|\/)index\.md$/, '$1')
+      .replace(/\.md$/, '')
+    const canonicalUrl = `https://quicklookapp.vercel.app/${path}`
+
+    pageData.frontmatter.head ??= []
+    pageData.frontmatter.head.push([
+      'link',
+      { rel: 'canonical', href: canonicalUrl },
+    ])
+  },
+
   head: [
     ['link', { rel: 'icon', href: '/favicon.ico', type: 'image/svg+xml' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
