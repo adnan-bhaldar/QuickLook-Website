@@ -7,6 +7,10 @@ export default defineConfig({
   lang: 'en-US',
   cleanUrls: true,
 
+  sitemap: {
+    hostname: 'https://quicklookapp.vercel.app',
+  },
+
   head: [
     ['link', { rel: 'icon', href: '/favicon.ico', type: 'image/svg+xml' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
