@@ -211,17 +211,17 @@ html.ql-scrolled .VPNav .VPNavBar:not(.has-sidebar) .wrapper>.container {
 
 @media (min-width: 768px) {
 
-  /* Search sits in the middle of the pill; the links sit on its right */
+  /* Search sits next to the logo; the links are pushed to the right */
   .VPNav .content-body>.VPNavBarSearch {
     order: 1;
     flex-grow: 0;
     padding: 0;
-    margin: 0 auto;
+    margin: 0 0 0 16px;
   }
 
   .VPNav .content-body>.VPNavBarMenu {
     order: 2;
-    margin-right: 8px;
+    margin: 0 8px 0 auto;
   }
 
   .VPNav .content-body>.VPNavBarAppearance {
@@ -234,12 +234,6 @@ html.ql-scrolled .VPNav .VPNavBar:not(.has-sidebar) .wrapper>.container {
 
   .VPNav .content-body>.VPNavBarExtra {
     order: 5;
-  }
-}
-
-@media (min-width: 1100px) {
-  .VPNavBarSearch .DocSearch-Button {
-    min-width: 240px;
   }
 }
 
@@ -612,6 +606,84 @@ body .VPLocalSearchBox .search-keyboard-shortcuts kbd {
   padding: 4px 8px;
   background: var(--ql-key);
   box-shadow: inset 0 1px var(--ql-edge), inset 0 0 0 1px var(--ql-line), 0 2px 0 rgba(0, 20, 50, 0.2);
+}
+
+/* ── Theme button: a square icon button instead of VitePress's sliding switch ── */
+body .VPSwitchAppearance.VPSwitch {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--ql-chip);
+  box-shadow: inset 0 0 0 1px var(--ql-line);
+  transition: background-color 0.25s var(--ql-ease), box-shadow 0.25s var(--ql-ease), transform 0.35s var(--ql-spring) !important;
+}
+
+body .VPSwitchAppearance.VPSwitch:hover {
+  background: var(--ql-hover);
+  box-shadow: inset 0 0 0 1px var(--vp-c-brand-1);
+  transform: translateY(-1px);
+}
+
+body .VPSwitchAppearance.VPSwitch:active {
+  transform: scale(0.92);
+}
+
+/* The sliding knob is not needed: its box becomes the whole button */
+body .VPSwitchAppearance .check,
+.dark body .VPSwitchAppearance .check {
+  position: static;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: transparent;
+  box-shadow: none;
+  transform: none !important;
+}
+
+body .VPSwitchAppearance .icon {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  overflow: visible;
+}
+
+body .VPSwitchAppearance .icon [class^="vpi-"] {
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  color: var(--vp-c-brand-1);
+  transition: opacity 0.3s var(--ql-ease), transform 0.55s var(--ql-spring) !important;
+}
+
+/* Light theme shows the sun; dark shows the moon. The other one turns away and shrinks. */
+body .VPSwitchAppearance .icon .sun {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+body .VPSwitchAppearance .icon .moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.3);
+}
+
+.dark body .VPSwitchAppearance .icon .sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.3);
+}
+
+.dark body .VPSwitchAppearance .icon .moon {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+/* In the phone menu the button sits inside the Appearance row */
+body .VPNavScreen .VPNavScreenAppearance {
+  padding: 8px 8px 8px 16px;
 }
 
 /* ── 5. Shared pieces used by the components ─────────────── */
