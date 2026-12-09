@@ -8,10 +8,7 @@
       class="ql-card plugin-card ql-reveal"
       :style="{ transitionDelay: p.delay }"
     >
-      <div
-        class="p-icon"
-        :style="{ background: `linear-gradient(135deg,${p.c1},${p.c2})` }"
-      >
+      <div class="p-icon ql-icon">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="22"
@@ -30,13 +27,7 @@
         <div class="p-author">by {{ p.author }}</div>
         <p class="p-desc">{{ p.desc }}</p>
         <div class="p-exts">
-          <span
-            v-for="e in p.exts"
-            :key="e"
-            class="ext-tag"
-            :style="{ background: p.c1 + '18', color: p.c1 }"
-            >{{ e }}</span
-          >
+          <code v-for="e in p.exts" :key="e">{{ e }}</code>
         </div>
       </div>
     </a>
@@ -50,8 +41,6 @@
       name: "QL-Office",
       author: "QL-Win",
       desc: "Native Office document previews without opening Word, Excel or PowerPoint.",
-      c1: "#16a34a",
-      c2: "#22c55e",
       exts: [".docx", ".xlsx", ".pptx"],
       url: "https://github.com/QL-Win/QuickLook.Plugin.Office",
       delay: ".05s",
@@ -61,8 +50,6 @@
       name: "QL-ePub",
       author: "QL-Win",
       desc: "Preview ePub ebooks with rendered HTML and a table of contents navigator.",
-      c1: "#f97316",
-      c2: "#fb923c",
       exts: [".epub"],
       url: "https://github.com/QL-Win/QuickLook.Plugin.EPub",
       delay: ".1s",
@@ -72,8 +59,6 @@
       name: "QL-3D / GLTF",
       author: "QL-Win",
       desc: "Interactive 3D model viewer with rotation and zoom using Three.js.",
-      c1: "#2563eb",
-      c2: "#60a5fa",
       exts: [".stl", ".obj", ".gltf"],
       url: "https://github.com/QL-Win/QuickLook.Plugin.GLTFViewer",
       delay: ".15s",
@@ -83,8 +68,6 @@
       name: "QL-Markdown",
       author: "QL-Win",
       desc: "Render Markdown as beautiful GitHub-flavoured HTML with table and code support.",
-      c1: "#a855f7",
-      c2: "#c084fc",
       exts: [".md", ".mdx"],
       url: "https://github.com/QL-Win/QuickLook.Plugin.MarkdownViewer",
       delay: ".2s",
@@ -94,8 +77,6 @@
       name: "QL-AppxPackage",
       author: "QL-Win",
       desc: "Preview Windows app package metadata, icons and manifests for .msix / .appx.",
-      c1: "#ec4899",
-      c2: "#f472b6",
       exts: [".appx", ".msix"],
       url: "https://github.com/QL-Win/QuickLook.Plugin.AppxPackage",
       delay: ".25s",
@@ -105,8 +86,6 @@
       name: "QL-BATPreview",
       author: "Community",
       desc: "Uses the bat CLI tool for rich syntax-highlighted script and config file previews.",
-      c1: "#14b8a6",
-      c2: "#2dd4bf",
       exts: [".sh", ".bat", ".ps1"],
       url: "https://github.com/QL-Win/QuickLook",
       delay: ".3s",
@@ -129,64 +108,14 @@
 </script>
 
 <style scoped>
-.plugins-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-  margin: 1.25rem 0;
-}
-@media (min-width: 540px) {
-  .plugins-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-.plugin-card {
-  display: flex;
-  gap: 1rem;
-  padding: 1.25rem;
-  text-decoration: none;
-  color: inherit;
-}
-.plugin-card:hover {
-  text-decoration: none;
-  color: inherit;
-}
-.p-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 0.75rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-.p-name {
-  font-weight: 700;
-  font-size: 0.9rem;
-  margin-bottom: 0.1rem;
-}
-.p-author {
-  font-size: 0.72rem;
-  color: var(--vp-c-text-3);
-  margin-bottom: 0.5rem;
-}
-.p-desc {
-  font-size: 0.82rem;
-  color: var(--vp-c-text-2);
-  line-height: 1.6;
-  margin: 0 0 0.625rem;
-}
-.p-exts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
-}
-.ext-tag {
-  font-size: 0.68rem;
-  font-family: "JetBrains Mono", monospace;
-  padding: 0.15rem 0.5rem;
-  border-radius: 0.375rem;
-  font-weight: 500;
-}
+.plugins-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 1.25rem 0; }
+@media (min-width: 540px) { .plugins-grid { grid-template-columns: repeat(2, 1fr); } }
+.vp-doc .plugin-card { display: block; padding: 20px; color: inherit; font-weight: 400; }
+.p-icon { width: 38px; height: 38px; border-radius: 11px; margin-bottom: 14px; }
+.p-icon svg { width: 20px; height: 20px; }
+.p-name { font-weight: 600; font-size: 15px; color: var(--vp-c-text-1); }
+.p-author { font-size: 12px; color: var(--vp-c-text-3); margin-bottom: 8px; }
+.vp-doc .p-desc { font-size: 13.5px; line-height: 1.6; margin: 0 0 12px; }
+.p-exts { display: flex; flex-wrap: wrap; gap: 5px; }
+.vp-doc .p-exts code { font-size: 11px; padding: 1px 6px; }
 </style>

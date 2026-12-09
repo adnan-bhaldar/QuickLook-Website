@@ -1,6 +1,9 @@
 import DefaultTheme from 'vitepress/theme'
 import './custom.css'
 
+import Layout from './Layout.vue'
+import { setupPageTransitions } from './transitions'
+
 import FeatureGrid from './components/FeatureGrid.vue'
 import FormatTable from './components/FormatTable.vue'
 import PluginCard from './components/PluginCard.vue'
@@ -12,7 +15,10 @@ import ChangelogViewer from './components/ChangelogViewer.vue'
 
 export default {
   extends: DefaultTheme,
-  enhanceApp({ app }) {
+  Layout,
+  enhanceApp({ app, router }) {
+    setupPageTransitions(router)
+
     app.component('FeatureGrid', FeatureGrid)
     app.component('FormatTable', FormatTable)
     app.component('PluginCard', PluginCard)

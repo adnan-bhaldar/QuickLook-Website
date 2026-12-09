@@ -11,8 +11,21 @@ export default defineConfig({
     hostname: 'https://quicklookapp.vercel.app',
   },
 
-  // Adds <link rel="canonical"> to every page so Google knows the one true URL
   transformPageData(pageData) {
+    // Home page: hand `hero` and `features` to HomeHero.vue under new names.
+    // VitePress then finds nothing to draw itself, so `layout: home` shows
+    // only the new design. You still edit the text in docs/index.md as usual.
+    if (pageData.relativePath === 'index.md') {
+      const { hero, features, ...rest } = pageData.frontmatter
+      pageData.frontmatter = {
+        ...rest,
+        homeHero: hero,
+        homeFeatures: features,
+        markdownStyles: false, // keeps documentation styles off the home page
+      }
+    }
+
+    // Adds <link rel="canonical"> to every page so Google knows the one true URL
     const path = pageData.relativePath
       .replace(/(^|\/)index\.md$/, '$1')
       .replace(/\.md$/, '')
@@ -25,13 +38,30 @@ export default defineConfig({
     ])
   },
 
+  // Shows each page's `description` as an intro line under its title
+  markdown: {
+    config(md) {
+      const close =
+        md.renderer.rules.heading_close ??
+        ((tokens, i, options, _env, self) => self.renderToken(tokens, i, options))
+
+      md.renderer.rules.heading_close = (tokens, i, options, env, self) => {
+        const html = close(tokens, i, options, env, self)
+        const intro = env.frontmatter?.description
+        const skip = ['features/overview.md', 'resources/changelog.md']
+        if (tokens[i].tag !== 'h1' || !intro || skip.includes(env.relativePath)) return html
+        return `${html}<p class="ql-lead">${md.utils.escapeHtml(intro)}</p>`
+      }
+    },
+  },
+
   head: [
     ['link', { rel: 'icon', href: '/favicon.ico', type: 'image/svg+xml' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
-    ['link', { href: 'https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap', rel: 'stylesheet' }],
+    ['link', { href: 'https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap', rel: 'stylesheet' }],
     ['meta', { name: 'google-site-verification', content: 'MjSYSLZBMJL41aJfzFTW1eP8jC65mJ6yYx6e_9-Neq8'}],
-    ['meta', { name: 'theme-color', content: '#2563eb' }],
+    ['meta', { name: 'theme-color', content: '#0063af' }],
     ['meta', { property: 'og:title', content: 'QuickLook — Instant File Previews for Windows' }],
     ['meta', { property: 'og:description', content: 'Bring macOS Quick Look to Windows. Press Space to instantly preview images, videos, PDFs, code, and 300+ file formats — no app needed.' }],
     ['meta', { property: 'og:image', content: 'https://quicklookapp.vercel.app/og-image.png' }],

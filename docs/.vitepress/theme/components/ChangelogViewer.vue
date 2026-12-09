@@ -96,7 +96,13 @@ onMounted(async () => {
     const res = await fetch(RAW_URL);
     if (!res.ok) throw new Error("Failed to fetch");
     const text = await res.text();
-    renderedHtml.value = parseMarkdown(text);
+    // Wrap each release (everything from one "##" to the next) in a card
+    renderedHtml.value = parseMarkdown(text)
+      .split(/(?=<h2>)/)
+      .map((part) =>
+        part.startsWith("<h2>") ? `<section class="release">${part}</section>` : part,
+      )
+      .join("");
   } catch {
     error.value = true;
   } finally {
@@ -108,6 +114,32 @@ onMounted(async () => {
 <style scoped>
 .changelog-wrap {
   margin: 1.5rem 0;
+}
+
+/* Timeline: :deep() reaches the HTML added with v-html */
+.cl-content :deep(.release) {
+  position: relative;
+  margin-left: 6px;
+  padding: 0 0 20px 28px;
+  border-left: 1px solid var(--ql-line);
+}
+
+.cl-content :deep(.release)::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 28px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #2b95e8;
+  box-shadow: 0 0 14px #2b95e8;
+}
+
+.cl-content :deep(.release) h2 {
+  margin: 0 0 8px;
+  padding-top: 16px;
+  font-size: 1.25rem;
 }
 
 .cl-loading {

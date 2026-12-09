@@ -1,655 +1,516 @@
 <template>
-  <div class="ql-home-hero">
-    <!-- Stats -->
-    <div class="stats-row">
-      <div class="ql-card stat-card ql-reveal" v-for="(s, i) in stats" :key="i"
-        :style="{ transitionDelay: i * 0.08 + 's' }" :ref="(el) => {
-            if (el) statCardRefs[i] = el as HTMLElement;
-          }
-          ">
-        <div class="stat-value ql-gradient-text">
-          <ClientOnly>
-            <CountUp v-if="s.numeric && s.raw > 0" :endVal="s.raw" :duration="2.2" :options="{
-              separator: ',',
-              suffix: s.suffix,
-              decimalPlaces: s.decimals,
-            }" :ref="(el) => {
-                  if (el) statCountRefs[i] = el;
-                }
-                " />
-            <template #fallback>{{ s.value }}</template>
-          </ClientOnly>
-          <span v-if="!s.numeric">{{ s.value }}</span>
-        </div>
-        <div class="stat-label">{{ s.label }}</div>
+  <div class="home" :style="{ '--scroll': scroll }">
+    <!-- ───────── Hero ───────── -->
+    <section class="hero">
+      <div class="grid-lines" aria-hidden="true" />
+      <h1 class="title">
+        {{ titleTop }}<br />{{ titleBottom }}
+      </h1>
+      <p class="tagline">{{ frontmatter.homeHero.tagline }}</p>
+      <div class="buttons">
+        <DownloadButton class="btn ql-pri">{{ frontmatter.homeHero.actions[0].text }}</DownloadButton>
+        <a class="btn ghost" :href="withBase(frontmatter.homeHero.actions[1].link)">
+          {{ frontmatter.homeHero.actions[1].text }}
+        </a>
       </div>
-    </div>
 
-    <!-- How it works -->
-    <div class="how-section">
-      <hr class="ql-divider" />
-      <div class="how-header">
-        <span class="ql-badge">How It Works</span>
-        <h2 class="how-title">
-          As simple as pressing <span class="ql-gradient-text">Space</span>
-        </h2>
-      </div>
-      <div class="steps-grid">
-        <div class="ql-card step-card ql-reveal" v-for="(step, i) in steps" :key="i"
-          :style="{ transitionDelay: i * 0.1 + 's' }">
-          <div class="step-icon" :style="{
-            background: `linear-gradient(135deg,${step.color1},${step.color2})`,
-          }">
-            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
-              stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" v-html="step.icon" />
+      <!-- Sizes in here are written as calc(N * var(--u)), so the whole
+           scene shrinks with the screen like a single picture. -->
+      <div class="stage-wrap">
+        <div ref="stage" class="stage" :class="{ closed: !open, pressed }">
+          <div class="win side s1" aria-hidden="true">
+            <div class="bar">useRelease.ts</div>
+            <div class="code">
+              <i>const</i> <b>release</b> = ref(null)<br />
+              <i>async function</i> <b>fetch</b>() {<br />
+              &nbsp;&nbsp;<i>const</i> res = <i>await</i> get(API)<br />
+              &nbsp;&nbsp;<i>return</i> res.json()<br />
+              }
+            </div>
           </div>
-          <div class="step-num">{{ String(i + 1).padStart(2, "0") }}</div>
-          <h3 class="step-title">{{ step.title }}</h3>
-          <p class="step-desc">{{ step.desc }}</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Format preview -->
-    <div class="formats-section">
-      <hr class="ql-divider" />
-      <div class="formats-header">
-        <span class="ql-badge">Format Support</span>
-        <h2 class="formats-title">
-          Preview <span class="ql-gradient-text">anything</span>
-        </h2>
-        <p class="formats-sub">
-          50+ formats natively, infinitely more with plugins.
-        </p>
-      </div>
-      <div class="formats-grid">
-        <div class="ql-glass fmt-chip ql-reveal" v-for="(f, i) in formats" :key="i"
-          :style="{ transitionDelay: i * 0.05 + 's' }" :title="f.name">
-          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
-            :stroke="f.color" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" v-html="f.icon" />
-          <span class="fmt-name">{{ f.name }}</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- CTA -->
-    <div class="cta-section">
-      <hr class="ql-divider" />
-      <div class="ql-card cta-card ql-reveal">
-        <div class="cta-orb orb1"></div>
-        <div class="cta-orb orb2"></div>
-        <div class="cta-inner">
-          <h2 class="cta-title">
-            Ready to <span class="ql-gradient-text">speed up</span> your
-            workflow?
-          </h2>
-          <p class="cta-sub">
-            Join thousands of developers and power users. Free, always.
-          </p>
-          <div class="cta-btns">
-            <button @click="handleDownload" :disabled="downloading || loading" class="btn-primary">
-              <svg v-if="!downloading && !loading" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              <svg v-else xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="spin">
-                <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-              </svg>
-              {{
-                downloading || loading ? "Fetching latest..." : downloadLabel
-              }}
-            </button>
-            <a href="https://github.com/QL-Win/QuickLook/releases" target="_blank" class="btn-ghost">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path
-                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-              </svg>
-              View on GitHub
-            </a>
+          <div class="win side s2" aria-hidden="true">
+            <div class="bar">report.pdf</div>
+            <div class="page">
+              <h6 />
+              <i v-for="w in [96, 90, 94, 62, 92, 80]" :key="w" :style="{ width: w + '%' }" />
+              <div class="chart">
+                <s v-for="h in [34, 52, 45, 70, 62, 96]" :key="h" :style="{ height: h + '%' }" />
+              </div>
+            </div>
           </div>
-          <p v-if="release" class="version-label">
-            Latest: {{ release.tag }} · {{ release.name }}
-          </p>
+          <div class="win main">
+            <div class="bar">
+              <img :src="withBase('/favicon.webp')" alt="" />mountain-lake.jpg
+              <span class="tools"><em>Open with Photos</em><span>⛶</span><span>✕</span></span>
+            </div>
+            <img class="photo" :src="withBase('/preview.webp')" alt="QuickLook previewing a photo of mountains and a lake" />
+          </div>
+          <div class="win side s3" aria-hidden="true">
+            <div class="bar">interview.mp3<span class="tools">2:14</span></div>
+            <div class="wave">
+              <s v-for="(h, i) in wave" :key="i" :class="{ on: i < 22 }" :style="{ '--h': h }" />
+            </div>
+          </div>
+          <div class="win side s4" aria-hidden="true">
+            <div class="bar">assets.zip<span class="tools">12 MB</span></div>
+            <div class="zip">
+              <div><s />icons<em>18 items</em></div>
+              <div><s />logo.webp<em>5 KB</em></div>
+              <div><s />og-image.png<em>64 KB</em></div>
+            </div>
+          </div>
+          <button class="ql-key space" type="button" :aria-pressed="open" aria-label="Open or close the demo preview" @click="toggle">
+            <span v-if="pulse" :key="pulse" class="ripple" aria-hidden="true" />
+            <span class="shine" aria-hidden="true" />
+            Space
+          </button>
         </div>
       </div>
-    </div>
+    </section>
+
+    <div class="stats"><div class="panel"><StatsBanner /></div></div>
+
+    <!-- ───────── Features (text comes from index.md) ───────── -->
+    <section class="wrap bento">
+      <article v-for="(f, i) in frontmatter.homeFeatures" :key="f.title" class="ql-card tile ql-reveal" :class="'t' + i">
+        <div v-if="i === 0" class="vis rings">
+          <i /><i /><i />
+          <span class="ql-key cap">Space</span>
+        </div>
+        <div v-else-if="i === 1" class="vis files">
+          <span v-for="(e, n) in extensions" :key="e" :class="'c' + ((n * 3) % 4)">{{ e }}</span>
+        </div>
+        <div v-else-if="i === 2" class="vis plugins">
+          <div v-for="(p, n) in plugins" :key="p[0]"><s :class="'c' + n" />{{ p[0] }}<em>{{ p[1] }}</em></div>
+        </div>
+        <div v-else-if="i === 3" class="vis">
+          <div class="split">
+            <i /><i /><i /><i />
+            <img :src="withBase('/preview.webp')" alt="" loading="lazy" />
+          </div>
+        </div>
+        <div v-else-if="i === 4" class="vis caps">
+          <div v-for="k in keys" :key="k[0]"><span class="ql-key">{{ k[0] }}</span><small>{{ k[1] }}</small></div>
+        </div>
+        <div v-else class="vis licence">GPL-3.0</div>
+        <div class="txt">
+          <h3>{{ f.title }}</h3>
+          <p>{{ f.details }}</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ───────── How it works ───────── -->
+    <section class="wrap">
+      <h2>As simple as pressing Space</h2>
+      <div class="steps">
+        <article v-for="(step, i) in steps" :key="step.title" class="ql-card step ql-reveal">
+          <div class="vis">
+            <div v-if="i === 0" class="list">
+              <div><s />notes.md</div>
+              <div class="on"><s />mountain-lake.jpg</div>
+              <div><s />report.pdf</div>
+            </div>
+            <span v-else-if="i === 1" class="ql-key big">Space</span>
+            <img v-else :src="withBase('/preview.webp')" alt="" loading="lazy" />
+          </div>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.desc }}</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────── Formats ───────── -->
+    <section class="wrap">
+      <h2>Preview anything</h2>
+      <p class="sub">50+ formats natively, infinitely more with plugins.</p>
+      <div class="chips">
+        <span v-for="(f, i) in formats" :key="f" class="chip ql-reveal" :style="{ transitionDelay: i * 0.03 + 's' }">
+          <s :class="'c' + (i % 4)" />{{ f }}
+        </span>
+      </div>
+    </section>
+
+    <!-- ───────── Call to action ───────── -->
+    <section class="wrap">
+      <div class="ql-card cta ql-reveal">
+        <div class="cta-bg" aria-hidden="true"><i /><i /></div>
+        <div class="cta-logo"><img :src="withBase('/logo.webp')" alt="" /></div>
+        <h2>Ready to speed up your workflow?</h2>
+        <p>Join thousands of developers and power users. Free, always.</p>
+        <div class="buttons">
+          <DownloadButton class="btn ql-pri">
+            {{ release ? `Download ${release.tag}` : 'Download Free' }}
+          </DownloadButton>
+          <a class="btn ghost" href="https://github.com/QL-Win/QuickLook/releases" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+      </div>
+    </section>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, defineAsyncComponent } from "vue";
-import { useRelease } from "../composables/useRelease";
-import { useRepoStats } from "../composables/useRepoStats";
+import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { useData, withBase } from 'vitepress'
+import { useRelease } from '../composables/useRelease'
+import DownloadButton from './DownloadButton.vue'
+import StatsBanner from './StatsBanner.vue'
 
-const CountUp = defineAsyncComponent(() =>
-  import('vue-countup-v3').then(m => m.ICountUp ?? m.default ?? m)
+const { frontmatter } = useData()
+const { release, fetchRelease } = useRelease()
+
+// "macOS Quick Look for Windows" split over two balanced lines
+const titleTop = computed(() => frontmatter.value.homeHero.text.split(' for ')[0])
+const titleBottom = computed(() => 'for ' + frontmatter.value.homeHero.text.split(' for ')[1])
+
+const open = ref(true)
+const pulse = ref(0) // changes on every press, which replays the ripple
+const pressed = ref(false) // the key looks pushed in while Space is held
+const stage = ref<HTMLElement | null>(null)
+const scroll = ref(0)
+
+const wave = Array.from({ length: 48 }, (_, i) =>
+  Math.round(14 + Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.31)) * 50),
 )
+const extensions = 'jpg mp4 pdf ts zip png mp3 docx md ttf heic mkv csv py 7z'.split(' ')
+const plugins = [['QL-Office', '.docx .xlsx'], ['QL-ePub', '.epub'], ['QL-3D / GLTF', '.stl .gltf']]
+const keys = [['Space', 'Toggle preview'], ['Esc', 'Close preview'], ['F11', 'Full screen'], ['Enter', 'Open with default app']]
+const steps = [
+  { title: 'Select a file', desc: 'Click any file in Windows Explorer — image, video, PDF, code, zip, or anything else.' },
+  { title: 'Press Space', desc: 'Hit the Spacebar. QuickLook intercepts it and instantly springs open a live preview.' },
+  { title: 'Preview & move on', desc: 'Full-resolution preview appears. Press Space or Esc to close. Zero friction.' },
+]
+const formats = ['Images', 'Video', 'Audio', 'PDF', 'Code', 'Archives', 'Markdown', 'Fonts', '3D Models', 'Office', 'ePub', 'Plugins+']
 
-const { release, loading, fetchRelease, downloadLatestMsi } = useRelease();
-const { stats: repoStats, fetchRepoStats } = useRepoStats();
+let observer: IntersectionObserver | undefined
+let frame = 0
 
-const downloading = ref(false);
-const statCardRefs = ref<HTMLElement[]>([]);
-const statCountRefs = ref<any[]>([]);
-
-const downloadLabel = computed(() =>
-  release.value ? `Download ${release.value.tag}` : "Download Free",
-);
-
-async function handleDownload() {
-  downloading.value = true;
-  await downloadLatestMsi();
-  downloading.value = false;
+// Floating windows drift as you scroll (at most one update per frame)
+function onScroll() {
+  if (frame) return
+  frame = requestAnimationFrame(() => {
+    scroll.value = Math.min(window.scrollY, 900)
+    frame = 0
+  })
 }
 
-const stats = computed(() => [
-  {
-    value: repoStats.value?.starsFormatted.display ?? "...",
-    raw: repoStats.value?.starsFormatted.endVal ?? 0,
-    suffix: repoStats.value?.starsFormatted.suffix ?? "k",
-    decimals: repoStats.value?.starsFormatted.decimals ?? 1,
-    numeric: true,
-    label: "GitHub Stars",
-  },
-  {
-    value: repoStats.value?.forksFormatted.display ?? "...",
-    raw: repoStats.value?.forksFormatted.endVal ?? 0,
-    suffix: repoStats.value?.forksFormatted.suffix ?? "k",
-    decimals: repoStats.value?.forksFormatted.decimals ?? 1,
-    numeric: true,
-    label: "Forks",
-  },
-  {
-    value: "50+",
-    raw: 50,
-    suffix: "+",
-    decimals: 0,
-    numeric: true,
-    label: "File Formats",
-  },
-  {
-    value: "Free",
-    raw: 0,
-    suffix: "",
-    decimals: 0,
-    numeric: false,
-    label: "Always & Forever",
-  },
-]);
+function toggle() {
+  open.value = !open.value
+  pulse.value++
+}
 
-const steps = [
-  {
-    title: "Select a file",
-    desc: "Click any file in Windows Explorer — image, video, PDF, code, zip, or anything else.",
-    color1: "#1d4ed8",
-    color2: "#3b82f6",
-    icon: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
-  },
-  {
-    title: "Press Space",
-    desc: "Hit the Spacebar. QuickLook intercepts it and instantly springs open a live preview.",
-    color1: "#2563eb",
-    color2: "#60a5fa",
-    icon: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M8 10h8"/><path d="M8 14h4"/>',
-  },
-  {
-    title: "Preview & move on",
-    desc: "Full-resolution preview appears. Press Space or Esc to close. Zero friction.",
-    color1: "#3b82f6",
-    color2: "#93c5fd",
-    icon: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
-  },
-];
+// Space toggles the demo while the scene is on screen, instead of scrolling the page.
+function isTyping(el: EventTarget | null) {
+  return el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT|A|BUTTON)$/.test(el.tagName))
+}
 
-const formats = [
-  {
-    name: "Images",
-    color: "#3b82f6",
-    icon: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',
-  },
-  {
-    name: "Video",
-    color: "#a855f7",
-    icon: '<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>',
-  },
-  {
-    name: "Audio",
-    color: "#ec4899",
-    icon: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
-  },
-  {
-    name: "PDF",
-    color: "#ef4444",
-    icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>',
-  },
-  {
-    name: "Code",
-    color: "#22c55e",
-    icon: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
-  },
-  {
-    name: "Archives",
-    color: "#f59e0b",
-    icon: '<polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/>',
-  },
-  {
-    name: "Markdown",
-    color: "#14b8a6",
-    icon: '<line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/>',
-  },
-  {
-    name: "Fonts",
-    color: "#6366f1",
-    icon: '<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>',
-  },
-  {
-    name: "3D Models",
-    color: "#0ea5e9",
-    icon: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>',
-  },
-  {
-    name: "Office",
-    color: "#16a34a",
-    icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
-  },
-  {
-    name: "ePub",
-    color: "#d97706",
-    icon: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
-  },
-  {
-    name: "Plugins+",
-    color: "#8b5cf6",
-    icon: '<path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/>',
-  },
-];
+// "On screen" = the scene covers the middle of the window
+function sceneInView() {
+  const box = stage.value?.getBoundingClientRect()
+  return !!box && box.top < window.innerHeight * 0.55 && box.bottom > window.innerHeight * 0.45
+}
 
-onMounted(async () => {
-  fetchRelease();
-  await fetchRepoStats();
+function onKeyDown(event: KeyboardEvent) {
+  if (event.code !== 'Space' || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return
+  // Buttons and links already handle Space themselves (the demo key included)
+  if (isTyping(event.target) || !sceneInView()) return
+  event.preventDefault() // stops the page scrolling
+  pressed.value = true
+  toggle()
+}
 
-  // Start countup when stat cards scroll into view
-  const statObs = new IntersectionObserver(
+const onKeyUp = (event: KeyboardEvent) => {
+  if (event.code === 'Space') pressed.value = false
+}
+
+onMounted(() => {
+  fetchRelease()
+  window.addEventListener('keydown', onKeyDown)
+  window.addEventListener('keyup', onKeyUp)
+
+  observer = new IntersectionObserver(
     (entries) =>
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add("visible");
-          const idx = statCardRefs.value.indexOf(e.target as HTMLElement);
-          if (idx !== -1)
-            setTimeout(() => statCountRefs.value[idx]?.start?.(), 150);
-          statObs.unobserve(e.target);
-        }
-      }),
-    { threshold: 0.3 },
-  );
-  statCardRefs.value.forEach((el) => el && statObs.observe(el));
-
-  // General reveal observer
-  const obs = new IntersectionObserver(
-    (entries) =>
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add("visible");
-          obs.unobserve(e.target);
-        }
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return
+        entry.target.classList.add('visible')
+        observer?.unobserve(entry.target)
       }),
     { threshold: 0.1 },
-  );
-  document.querySelectorAll(".ql-reveal").forEach((el) => obs.observe(el));
-});
+  )
+  document.querySelectorAll('.home .ql-reveal').forEach((el) => observer!.observe(el))
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.addEventListener('scroll', onScroll, { passive: true })
+  }
+})
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', onKeyDown)
+  window.removeEventListener('keyup', onKeyUp)
+  observer?.disconnect()
+  window.removeEventListener('scroll', onScroll)
+  cancelAnimationFrame(frame)
+})
 </script>
 
 <style scoped>
-.ql-home-hero {
-  padding: 0 0 3rem;
+.home { overflow-x: clip; padding-bottom: 20px; }
+.home h2, .title {
+  background: var(--ql-title); -webkit-background-clip: text; background-clip: text; color: transparent;
+  font-weight: 600; text-align: center;
 }
 
-.stats-row {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-  margin: 2rem 0 0;
+/* ── Hero ── */
+.hero { position: relative; text-align: center; padding: 56px 20px 0; }
+/* Faint grid that fades out on every side */
+.grid-lines {
+  position: absolute; left: 0; right: 0; top: -76px; height: 760px; pointer-events: none;
+  background-image: linear-gradient(var(--ql-line) 1px, transparent 1px), linear-gradient(90deg, var(--ql-line) 1px, transparent 1px);
+  background-size: 64px 64px; background-position: center top;
+  -webkit-mask-image: radial-gradient(50% 55% at 50% 35%, #000, transparent);
+  mask-image: radial-gradient(50% 55% at 50% 35%, #000, transparent);
+}
+.title { position: relative; font-size: clamp(2.5rem, 6.4vw, 5.25rem); line-height: 1.04; letter-spacing: -0.055em; padding-bottom: 6px; animation: rise 0.9s var(--ql-ease) both; }
+.tagline { position: relative; max-width: 620px; margin: 20px auto 32px; font-size: clamp(1rem, 1.6vw, 1.18rem); line-height: 1.6; color: var(--vp-c-text-2); animation: rise 0.9s var(--ql-ease) 0.08s both; }
+.buttons { position: relative; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; animation: rise 0.9s var(--ql-ease) 0.16s both; }
+.btn { padding: 12px 26px; border-radius: 99px; font-size: 15px; font-weight: 500; transition: transform 0.25s var(--ql-ease); }
+.btn { position: relative; overflow: hidden; }
+.btn:hover { transform: translateY(-2px); }
+/* A single sheen sweeps across the main button on hover */
+.btn.ql-pri::after {
+  content: ""; position: absolute; inset: 0; translate: -110% 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
+  transition: translate 0.7s var(--ql-ease);
+}
+.btn.ql-pri:hover::after { translate: 110% 0; }
+.ghost { background: var(--ql-glass); color: var(--vp-c-text-1); box-shadow: inset 0 0 0 1px var(--ql-line); }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+
+/* ── Demo scene ── */
+.stage-wrap { container-type: inline-size; max-width: 1240px; margin: 52px auto 0; animation: rise 1s var(--ql-ease) 0.24s both; }
+.stage { --u: calc(100cqw / 1240); position: relative; height: calc(720 * var(--u)); text-align: left; font-size: calc(13 * var(--u)); line-height: 1.5; }
+.win {
+  position: absolute; overflow: hidden; border-radius: calc(18 * var(--u));
+  background: var(--ql-glass);
+  backdrop-filter: blur(28px) saturate(150%); -webkit-backdrop-filter: blur(28px) saturate(150%);
+  box-shadow: inset 0 0 0 1px var(--ql-edge), var(--ql-shadow);
+  transition: opacity 0.4s var(--ql-ease) var(--in, 0ms), transform 0.55s var(--ql-spring) var(--in, 0ms);
+}
+.bar { display: flex; align-items: center; gap: calc(10 * var(--u)); height: calc(46 * var(--u)); padding: 0 calc(18 * var(--u)); white-space: nowrap; }
+.bar img { width: calc(18 * var(--u)); border-radius: calc(5 * var(--u)); }
+.tools { margin-left: auto; display: flex; align-items: center; gap: calc(22 * var(--u)); color: var(--vp-c-text-2); }
+.tools em { font-style: normal; color: var(--vp-c-text-1); background: var(--ql-chip); padding: calc(2 * var(--u)) calc(12 * var(--u)); border-radius: calc(7 * var(--u)); }
+.main { --in: 0ms; --out: 260ms; left: calc(170 * var(--u)); top: 0; width: calc(900 * var(--u)); z-index: 3; }
+.photo { display: block; width: calc(884 * var(--u)); height: calc(508 * var(--u)); margin: 0 calc(8 * var(--u)) calc(8 * var(--u)); border-radius: calc(12 * var(--u)); object-fit: cover; }
+.side { z-index: 4; translate: 0 calc(var(--scroll) * var(--speed) * -1px); }
+.s1 { --in: 140ms; --out: 180ms; --speed: 0.05; left: calc(4 * var(--u)); top: calc(96 * var(--u)); width: calc(268 * var(--u)); }
+.s2 { --in: 260ms; --out: 120ms; --speed: 0.09; left: calc(974 * var(--u)); top: calc(54 * var(--u)); width: calc(262 * var(--u)); }
+.s3 { --in: 380ms; --out: 60ms; --speed: 0.03; left: calc(50 * var(--u)); top: calc(404 * var(--u)); width: calc(310 * var(--u)); z-index: 5; }
+.s4 { --in: 500ms; --out: 0ms; --speed: 0.06; left: calc(922 * var(--u)); top: calc(386 * var(--u)); width: calc(300 * var(--u)); z-index: 5; }
+.code { padding: 0 calc(18 * var(--u)) calc(22 * var(--u)); font-family: var(--vp-font-family-mono); font-size: calc(11.5 * var(--u)); line-height: 2.1; color: var(--vp-c-text-2); }
+.code i { font-style: normal; color: var(--vp-c-brand-1); }
+.code b { font-weight: 500; color: var(--vp-c-text-1); }
+.page { margin: 0 calc(14 * var(--u)) calc(14 * var(--u)); padding: calc(22 * var(--u)); border-radius: calc(8 * var(--u)); background: #fff; }
+.page h6 { width: 55%; height: calc(12 * var(--u)); margin: 0 0 calc(18 * var(--u)); border-radius: 3px; background: #16345c; }
+.page i { display: block; height: calc(6 * var(--u)); margin-bottom: calc(10 * var(--u)); border-radius: 3px; background: #dfe4ee; }
+.chart { display: flex; align-items: flex-end; gap: calc(9 * var(--u)); height: calc(70 * var(--u)); margin-top: calc(20 * var(--u)); }
+.chart s { flex: 1; border-radius: 3px 3px 0 0; background: #93a6c9; }
+.wave { display: flex; align-items: center; gap: calc(3 * var(--u)); height: calc(84 * var(--u)); padding: 0 calc(20 * var(--u)) calc(10 * var(--u)); }
+.wave s { flex: 1; height: calc(var(--h) * var(--u)); border-radius: 3px; background: #93a6c9; opacity: 0.45; }
+.wave s.on { background: #2b95e8; opacity: 1; }
+.zip { padding: 0 calc(10 * var(--u)) calc(12 * var(--u)); }
+.zip div { display: flex; align-items: center; gap: calc(10 * var(--u)); padding: calc(7 * var(--u)) calc(10 * var(--u)); border-radius: calc(8 * var(--u)); }
+.zip div:nth-child(2) { background: var(--ql-chip); }
+.zip em { margin-left: auto; font-style: normal; color: var(--vp-c-text-2); }
+.zip s { width: calc(14 * var(--u)); height: calc(17 * var(--u)); border-radius: 3px; background: #93a6c9; }
+.space { position: absolute; z-index: 6; transition: transform 0.45s var(--ql-spring), box-shadow 0.3s; left: calc(400 * var(--u)); top: calc(616 * var(--u)); width: calc(440 * var(--u)); height: calc(74 * var(--u)); border-radius: calc(16 * var(--u)); font-size: max(13px, calc(16 * var(--u))); cursor: pointer; }
+/* A light that travels around the edge of the key (--ang is animated, see @property) */
+@property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.space::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--ang), transparent 0 62%, rgba(43, 149, 232, 0.9) 82%, #cfe6ff 92%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: spin 4.5s linear infinite; transition: opacity 0.5s;
+}
+@keyframes spin { to { --ang: 360deg; } }
+.closed .space::before { opacity: 0.3; }
+/* A soft band of light sweeping across the key every few seconds */
+.shine { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.shine::before {
+  content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 34%;
+  background: linear-gradient(100deg, transparent, var(--ql-highlight), transparent);
+  transform: translateX(-130%) skewX(-18deg);
+  animation: sheen 5s ease-in-out 1.2s infinite;
+}
+@keyframes sheen { 0% { transform: translateX(-130%) skewX(-18deg); } 38%, 100% { transform: translateX(400%) skewX(-18deg); } }
+.space:hover { transform: translateY(-3px); box-shadow: inset 0 1px var(--ql-edge), inset 0 0 0 1px var(--ql-line), 0 8px 0 rgba(0, 20, 50, 0.22), 0 18px 40px -12px rgba(43, 149, 232, 0.6); }
+.space:active { transition-duration: 0.08s; transform: translateY(4px); box-shadow: inset 0 0 0 1px var(--ql-line), 0 1px 0 rgba(0, 20, 50, 0.22); }
+.space::after { content: ""; position: absolute; left: 36%; right: 36%; bottom: calc(12 * var(--u)); height: 3px; border-radius: 3px; background: #2b95e8; box-shadow: 0 0 18px 3px #2b95e8; transition: left 0.5s var(--ql-ease), right 0.5s var(--ql-ease), opacity 0.4s; }
+/* The glow under the label breathes while the preview is open */
+.stage:not(.closed) .space::after { animation: breathe 3s ease-in-out infinite; }
+@keyframes breathe { 50% { box-shadow: 0 0 28px 6px #2b95e8; left: 33%; right: 33%; } }
+/* The line under the key glows while the preview is open and shrinks away when it is closed */
+.closed .space::after { left: 47%; right: 47%; opacity: 0.35; }
+/* A ring that spreads out from the key on every press */
+.ripple {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  border: 2px solid #2b95e8; box-shadow: 0 0 24px #2b95e8, inset 0 0 24px rgba(43, 149, 232, 0.35);
+  animation: ripple 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes ripple { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(1.22, 1.55); } }
+/* Pressing Space tucks the windows away */
+.closed .win {
+  opacity: 0; pointer-events: none; transform: translateY(calc(70 * var(--u))) scale(0.82);
+  transition-delay: var(--out, 0ms);
+}
+/* The on-screen key sinks while the real Space key is held */
+.pressed .space { transition-duration: 0.08s; transform: translateY(4px); box-shadow: inset 0 0 0 1px var(--ql-line), 0 1px 0 rgba(0, 20, 50, 0.22); }
+
+/* Phones: show just the main preview and the key */
+@media (max-width: 700px) {
+  .stage { --u: calc(100cqw / 900); height: calc(690 * var(--u)); }
+  .side { display: none; }
+  .main { left: 0; }
+  .space { left: calc(230 * var(--u)); top: calc(590 * var(--u)); height: calc(86 * var(--u)); }
+  .main { --in: 0ms; --out: 0ms; }
 }
 
-@media (min-width: 640px) {
-  .stats-row {
-    grid-template-columns: repeat(4, 1fr);
-  }
+/* ── Stats ── */
+.stats { position: relative; max-width: 1140px; margin: 0 auto 120px; padding: 0 20px; }
+.panel { border-radius: 32px; padding: 14px 8px; background: var(--ql-card); box-shadow: inset 0 0 0 1px var(--ql-line), inset 0 1px 0 var(--ql-highlight); }
+.panel :deep(.stats-wrap) { margin: 0; gap: 0; }
+.stats :deep(.stat) { background: none; box-shadow: none; }
+.stats :deep(.stat::after) { display: none; }
+.stats :deep(.val) { font-size: clamp(2rem, 4.4vw, 3.25rem); }
+@media (min-width: 640px) { .stats :deep(.stat + .stat) { border-left: 1px solid var(--ql-line); border-radius: 0; } }
+
+/* ── Sections ── */
+.wrap { max-width: 1140px; margin: 0 auto 120px; padding: 0 20px; }
+.home h2 { font-size: clamp(2rem, 4.4vw, 3.25rem); line-height: 1.15; letter-spacing: -0.045em; margin: 0 0 48px; padding-bottom: 4px; }
+.home h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 6px; }
+.home p { color: var(--vp-c-text-2); }
+.tile p, .step p { font-size: 14.5px; line-height: 1.6; }
+
+/* ── Feature cards ── */
+.bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.tile { position: relative; overflow: hidden; grid-column: span 2; }
+.t0, .t1 { grid-column: span 3; }
+.t5 { grid-column: span 6; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 28px 0; }
+.tile .vis { position: relative; height: 270px; }
+.txt { padding: 0 30px 30px; }
+.t5 .txt { padding-bottom: 0; }
+.t5 .vis { height: auto; }
+.licence { text-align: center; font-size: clamp(3.5rem, 9vw, 7rem); font-weight: 600; letter-spacing: -0.065em; line-height: 1.2; background: linear-gradient(180deg, #2b95e8, #00528f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.rings { display: grid; place-items: center; }
+.rings i { position: absolute; width: 290px; height: 150px; border-radius: 40px; border: 1px solid rgba(43, 149, 232, 0.45); animation: ripple 3.6s ease-out infinite; }
+.rings i:nth-child(2) { animation-delay: 1.2s; }
+.rings i:nth-child(3) { animation-delay: 2.4s; }
+@keyframes ripple { from { transform: scale(0.65); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+.cap { width: 190px; height: 70px; }
+
+.c0 { background: linear-gradient(160deg, #2b95e8, #005494); }
+.c1 { background: linear-gradient(160deg, #a9bbdc, #6a7fa8); }
+.c2 { background: linear-gradient(160deg, #35598c, #12294a); }
+.c3 { background: linear-gradient(160deg, #6cc0f0, #1f78bd); }
+
+.files { display: grid; grid-template-columns: repeat(5, minmax(0, 62px)); gap: 14px 20px; justify-content: center; align-content: center; padding: 0 16px; }
+.files span { height: 66px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 9px; border-radius: 8px 22px 8px 8px; font-size: 12px; font-weight: 600; color: #fff; box-shadow: inset 0 1px rgba(255, 255, 255, 0.35); transition: translate 0.35s var(--ql-spring); }
+.files span:hover { translate: 0 -6px; }
+
+.plugins { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 0 28px; }
+.plugins div { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 14px; background: var(--ql-chip); box-shadow: inset 0 0 0 1px var(--ql-line); font-size: 13px; font-weight: 500; }
+.plugins s { width: 30px; height: 30px; flex-shrink: 0; border-radius: 9px; }
+.plugins em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 12px; color: var(--vp-c-text-2); }
+
+.split { position: absolute; inset: 44px 30px 34px; overflow: hidden; border-radius: 14px; background: linear-gradient(105deg, #fff 50%, #0c1626 50%); box-shadow: var(--ql-shadow); }
+.split i { position: absolute; left: 22px; top: 60px; width: 38%; height: 9px; border-radius: 5px; background: #93a6c9; opacity: 0.5; }
+.split i:nth-child(1) { top: 26px; width: 26%; opacity: 1; }
+.split i:nth-child(3) { top: 82px; width: 32%; }
+.split i:nth-child(4) { top: 104px; }
+.split img { position: absolute; right: 18px; top: 42px; width: 36%; height: 110px; object-fit: cover; border-radius: 10px; }
+
+.caps { display: grid; grid-template-columns: 1fr 1fr; align-content: center; gap: 22px 14px; padding: 0 30px; }
+.caps span { height: 58px; font-size: 14px; }
+.caps small { display: block; margin-top: 11px; text-align: center; font-size: 11px; color: var(--vp-c-text-2); }
+
+/* ── Steps ── */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.step { padding: 0 30px 30px; }
+.step .vis { height: 200px; display: grid; place-items: center; }
+.step img { width: 100%; max-width: 220px; height: 132px; object-fit: cover; border-radius: 14px; box-shadow: 0 0 0 6px var(--ql-glass), var(--ql-shadow); }
+.big { width: 100%; max-width: 220px; height: 76px; }
+.list { width: 100%; max-width: 220px; padding: 8px; border-radius: 14px; background: var(--ql-glass); box-shadow: var(--ql-shadow); font-size: 12px; }
+.list div { display: flex; gap: 10px; align-items: center; padding: 7px 10px; border-radius: 8px; }
+.list .on { background: #0063af; color: #fff; }
+.list s { width: 13px; height: 16px; border-radius: 3px; background: #93a6c9; }
+
+/* ── Formats ── */
+.home .sub { margin: -32px 0 40px; text-align: center; font-size: 18px; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 960px; margin: 0 auto; }
+.chip { display: flex; align-items: center; gap: 12px; padding: 15px 24px 15px 17px; border-radius: 18px; background: var(--ql-chip); box-shadow: inset 0 0 0 1px var(--ql-line); font-weight: 500; font-size: 15px; }
+.chip s { width: 22px; height: 28px; border-radius: 4px 9px 4px 4px; }
+
+/* ── Call to action ── */
+.cta { position: relative; overflow: hidden; isolation: isolate; text-align: center; padding: 84px 24px 76px; border-radius: 36px; }
+.cta > * { position: relative; }
+
+/* Moving light behind the content: two soft blobs and a faint grid */
+.cta > .cta-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.cta-bg::before {
+  content: ""; position: absolute; inset: 0; opacity: 0.55;
+  background-image: linear-gradient(var(--ql-line) 1px, transparent 1px), linear-gradient(90deg, var(--ql-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 60% 70% at 50% 35%, #000, transparent);
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 35%, #000, transparent);
+}
+.cta-bg i { position: absolute; border-radius: 50%; filter: blur(60px); }
+.cta-bg i:nth-child(1) { width: 62%; height: 80%; left: 19%; top: -34%; background: var(--ql-glow); animation: drift 14s ease-in-out infinite alternate; }
+.cta-bg i:nth-child(2) { width: 40%; height: 60%; right: -8%; bottom: -30%; background: rgba(147, 166, 201, 0.28); animation: drift 18s ease-in-out infinite alternate-reverse; }
+@keyframes drift { to { transform: translate(7%, 9%) scale(1.12); } }
+
+/* The logo floats, with a light circling its edge and a glow breathing behind it */
+.cta-logo { position: relative; width: 108px; height: 108px; margin: 0 auto 32px; animation: float 6s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-8px); } }
+.cta-logo::before {
+  content: ""; position: absolute; inset: -7px; border-radius: 33px; padding: 2px;
+  background: conic-gradient(from var(--ang), transparent 0 55%, rgba(43, 149, 232, 0.9) 80%, #cfe6ff 92%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: spin 5s linear infinite;
+}
+.cta-logo::after {
+  content: ""; position: absolute; inset: 14px; z-index: -1; border-radius: 30px; background: #0b7bd0;
+  filter: blur(34px); opacity: 0.55; animation: breathe-logo 4s ease-in-out infinite;
+}
+@keyframes breathe-logo { 50% { opacity: 0.9; transform: scale(1.25); } }
+.cta img { display: block; width: 108px; height: 108px; border-radius: 27px; box-shadow: inset 0 1px rgba(255, 255, 255, 0.3), 0 24px 50px -16px #0063af; }
+
+.home .cta h2 { font-size: clamp(1.9rem, 4vw, 3.2rem); margin-bottom: 14px; }
+.cta > p { margin-bottom: 34px; font-size: 17px; }
+.cta .buttons { animation: none; }
+.cta .btn { padding: 15px 32px; font-size: 16px; }
+
+/* The same sheen as the Space key, sweeping over the big download button */
+.cta .btn.ql-pri::before {
+  content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 34%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: translateX(-160%) skewX(-18deg); animation: sheen 5s ease-in-out 1.5s infinite;
+}
+.cta .btn.ql-pri:hover { box-shadow: inset 0 1px rgba(255, 255, 255, 0.35), 0 18px 50px -8px rgba(43, 149, 232, 0.95); }
+
+/* Keeps the stats panel from touching the Space key above it */
+@media (max-width: 1000px) { .stats { margin-top: 34px; } }
+@media (max-width: 520px) {
+  .cta .buttons { flex-direction: column; align-items: center; }
+  .cta .btn { min-width: 240px; text-align: center; }
 }
 
-.stat-card {
-  padding: 1.25rem 1rem;
-  text-align: center;
-    background: transparent !important;
-  border: 1px solid var(--vp-c-border) !important;
-  position: relative;
-  overflow: hidden;
-}
-
-.stat-value {
-  font-size: 1.75rem;
-  font-weight: 800;
-  margin-bottom: 0.25rem;
-}
-
-.stat-label {
-  font-size: 0.72rem;
-  color: var(--vp-c-text-3);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.how-section {
-  margin-top: 3rem;
-}
-
-.how-header {
-  margin-bottom: 2rem;
-}
-
-.how-title {
-  font-size: 1.6rem;
-  font-weight: 800;
-  margin: 0.5rem 0 0;
-}
-
-.steps-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-}
-
-@media (min-width: 640px) {
-  .steps-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.step-card {
-  padding: 1.75rem;
-  background: transparent !important;
-  border: 1px solid var(--vp-c-border) !important;
-  position: relative;
-  overflow: hidden;
-}
-
-.step-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 0.875rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 1rem;
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
-}
-
-.step-num {
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  color: var(--vp-c-brand-1);
-  margin-bottom: 0.5rem;
-  text-transform: uppercase;
-}
-
-.step-title {
-  font-size: 1rem;
-  font-weight: 700;
-  margin: 0 0 0.5rem;
-}
-
-.step-desc {
-  font-size: 0.875rem;
-  color: var(--vp-c-text-2);
-  line-height: 1.65;
-  margin: 0;
-}
-
-.formats-section {
-  margin-top: 3rem;
-}
-
-.formats-header {
-  margin-bottom: 1.75rem;
-}
-
-.formats-title {
-  font-size: 1.6rem;
-  font-weight: 800;
-  margin: 0.5rem 0 0.4rem;
-}
-
-.formats-sub {
-  font-size: 0.9rem;
-  color: var(--vp-c-text-2);
-  margin: 0;
-}
-
-.formats-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.75rem;
-}
-
-@media (min-width: 480px) {
-  .formats-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-@media (min-width: 768px) {
-  .formats-grid {
-    grid-template-columns: repeat(6, 1fr);
-  }
-}
-
-.fmt-chip {
-  border-radius: 0.875rem;
-  padding: 0.875rem 0.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.45rem;
-  cursor: default;
-  position: relative;
-  overflow: hidden;
-  background: transparent !important;
-  border: 1px solid var(--vp-c-border) !important;
-  transition:
-    transform 0.2s cubic-bezier(0.22, 0.68, 0, 1.2),
-    box-shadow 0.2s;
-  transition-delay: 0s !important;
-}
-
-.fmt-chip:hover {
-  transform: translateY(-4px) scale(1.06);
-  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.15);
-  transition-delay: 0s !important;
-}
-
-.fmt-name {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--vp-c-text-2);
-  text-align: center;
-}
-
-.cta-section {
-  margin-top: 3rem;
-}
-
-.cta-card {
-  padding: 3rem 2rem;
-  text-align: center;
-  overflow: hidden;
-  position: relative;
-  background: transparent !important;
-  border: 1px solid var(--vp-c-border);
-}
-
-.cta-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(55px);
-  pointer-events: none;
-  animation: floatOrb 7s ease-in-out infinite;
-}
-
-.orb1 {
-  width: 180px;
-  height: 180px;
-  background: rgba(59, 130, 246, 0.18);
-  top: -40px;
-  right: -30px;
-}
-
-.orb2 {
-  width: 130px;
-  height: 130px;
-  background: rgba(37, 99, 235, 0.13);
-  bottom: -20px;
-  left: -20px;
-  animation-delay: -3s;
-}
-
-@keyframes floatOrb {
-
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-14px);
-  }
-}
-
-.cta-inner {
-  position: relative;
-  z-index: 1;
-}
-
-.cta-title {
-  font-size: 1.65rem;
-  font-weight: 800;
-  margin: 0 0 0.75rem;
-}
-
-.cta-sub {
-  font-size: 0.95rem;
-  color: var(--vp-c-text-2);
-  margin: 0 0 1.75rem;
-}
-
-.cta-btns {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.875rem;
-  justify-content: center;
-}
-
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: linear-gradient(135deg, #1d4ed8, #3b82f6);
-  color: white;
-  font-weight: 600;
-  font-family: "Sora", sans-serif;
-  padding: 0.75rem 1.75rem;
-  border-radius: 0.75rem;
-  text-decoration: none;
-  font-size: 0.9rem;
-  position: relative;
-  overflow: hidden;
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s;
-  border: none;
-  cursor: pointer;
-}
-
-.btn-primary::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(90deg,
-      transparent,
-      rgba(255, 255, 255, 0.2),
-      transparent);
-  transition: left 0.5s ease;
-}
-
-.btn-primary:hover::before {
-  left: 140%;
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.38);
-}
-
-.btn-primary:disabled {
-  opacity: 0.75;
-  cursor: not-allowed;
-  transform: none !important;
-}
-
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: var(--ql-glass-bg);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--ql-glass-border);
-  color: var(--vp-c-brand-1);
-  font-weight: 600;
-  font-family: "Sora", sans-serif;
-  padding: 0.75rem 1.75rem;
-  border-radius: 0.75rem;
-  text-decoration: none;
-  font-size: 0.9rem;
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s,
-    background 0.2s;
-}
-
-.btn-ghost:hover {
-  transform: translateY(-2px);
-  background: var(--vp-c-brand-soft);
-  text-decoration: none;
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
-}
-
-.version-label {
-  margin-top: 0.875rem;
-  font-size: 0.75rem;
-  color: var(--vp-c-text-3);
-  font-family: "JetBrains Mono", monospace;
-}
-
-.spin {
-  animation: spinning 0.8s linear infinite;
-}
-
-@keyframes spinning {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
+@media (max-width: 860px) {
+  .tile, .t0, .t1 { grid-column: span 6; }
+  .t5 { grid-template-columns: 1fr; text-align: center; gap: 12px; }
+  .steps { grid-template-columns: 1fr; }
+  .stats, .wrap { margin-bottom: 80px; }
 }
 </style>
