@@ -681,6 +681,27 @@ body .VPSwitchAppearance .icon .moon {
   transform: rotate(0) scale(1);
 }
 
+/* In the navbar it is a plain icon, the same as the GitHub icon next to it */
+body .VPNavBar .VPSwitchAppearance.VPSwitch,
+body .VPNavBar .VPSwitchAppearance.VPSwitch:hover,
+body .VPNavBar .VPSwitchAppearance.VPSwitch:active {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+body .VPNavBar .VPSwitchAppearance .icon [class^="vpi-"] {
+  color: var(--vp-c-text-2);
+  transition: opacity 0.3s var(--ql-ease), transform 0.55s var(--ql-spring), color 0.25s !important;
+}
+
+body .VPNavBar .VPSwitchAppearance.VPSwitch:hover .icon [class^="vpi-"] {
+  color: var(--vp-c-text-1);
+}
+
 /* In the phone menu the button sits inside the Appearance row */
 body .VPNavScreen .VPNavScreenAppearance {
   padding: 8px 8px 8px 16px;
