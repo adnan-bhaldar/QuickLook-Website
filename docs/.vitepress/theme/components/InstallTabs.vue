@@ -141,76 +141,36 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
-import { useRelease } from "../composables/useRelease";
+import { onMounted, ref } from 'vue'
+import { useRelease } from '../composables/useRelease'
+import { ghSteps, pms, storeSteps, tabs } from '../data/install'
 
-const { release, loading, fetchRelease, downloadLatest } = useRelease();
+const { release, loading, fetchRelease, downloadLatest } = useRelease()
 
-const downloading = ref(false);
-const active = ref("store");
-const copied = ref("");
-const toastMsg = ref("");
+const downloading = ref(false)
+const active = ref('store') // which tab is open
+const copied = ref('') // name of the package manager whose command was just copied
+const toastMsg = ref('')
 
 async function handleDownload() {
-  downloading.value = true;
-  await downloadLatest();
-  downloading.value = false;
+  downloading.value = true
+  await downloadLatest()
+  downloading.value = false
 }
 
-onMounted(() => {
-  fetchRelease();
-});
+onMounted(fetchRelease)
 
-const tabs = [
-  { id: "store", label: "Microsoft Store" },
-  { id: "github", label: "GitHub" },
-  { id: "cli", label: "WinGet / Scoop" },
-];
-const storeSteps = [
-  {
-    t: "Open the Microsoft Store",
-    d: 'Press <kbd>Win</kbd> and search for "Microsoft Store".',
-  },
-  {
-    t: "Search for QuickLook",
-    d: "Look for the app by <strong>Paddy Xu</strong>.",
-  },
-  { t: "Click Install", d: "QuickLook starts automatically with Windows." },
-  { t: "Note on updates", d: "⚠️ Microsoft Store updates may lag behind GitHub releases. For the latest version immediately, use the <strong>GitHub</strong> tab." },
-];
-const ghSteps = [
-  {
-    t: "Click Download",
-    d: "Hit the button below — it fetches the latest <code>.exe</code> installer directly from GitHub Releases.",
-  },
-  {
-    t: "Run the installer",
-    d: "Double-click the downloaded <code>.exe</code> and follow the wizard.",
-  },
-  {
-    t: "Done",
-    d: "QuickLook is installed. Look for its icon in the system tray near the clock.",
-  },
-];
-const pms = [
-  { n: "📦 WinGet", code: "winget install QL-Win.QuickLook" },
-  {
-    n: "🥄 Scoop",
-
-    code: "scoop bucket add extras\nscoop install quicklook",
-  },
-  { n: "🍫 Chocolatey", code: "choco install quicklook" },
-];
-let timer: ReturnType<typeof setTimeout>;
+// Copies a command and shows a small "copied" message for a couple of seconds
+let timer: ReturnType<typeof setTimeout>
 function copy(code: string, name: string) {
-  navigator.clipboard.writeText(code);
-  copied.value = name;
-  toastMsg.value = `${name} copied!`;
-  clearTimeout(timer);
+  navigator.clipboard.writeText(code)
+  copied.value = name
+  toastMsg.value = `${name} copied!`
+  clearTimeout(timer)
   timer = setTimeout(() => {
-    copied.value = "";
-    toastMsg.value = "";
-  }, 2200);
+    copied.value = ''
+    toastMsg.value = ''
+  }, 2200)
 }
 </script>
 

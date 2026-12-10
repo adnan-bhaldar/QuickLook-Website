@@ -10,7 +10,7 @@ import PluginCard from './components/PluginCard.vue'
 import InstallTabs from './components/InstallTabs.vue'
 import ShortcutRow from './components/ShortcutRow.vue'
 import StatsBanner from './components/StatsBanner.vue'
-import HomeHero from './components/HomeHero.vue'
+import HomeHero from './components/home/HomeHero.vue'
 import ChangelogViewer from './components/ChangelogViewer.vue'
 
 export default {

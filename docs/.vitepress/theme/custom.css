@@ -803,6 +803,13 @@ html:not(.ql-theme) .VPNav .VPNavBar .wrapper>.container {
   view-transition-name: ql-nav;
 }
 
+/* The sidebar stays put between guide pages instead of fading with the content */
+@media (min-width: 960px) {
+  html:not(.ql-theme) .VPSidebar {
+    view-transition-name: ql-side;
+  }
+}
+
 html:not(.ql-theme)::view-transition-old(root) {
   animation: ql-out 0.18s ease both;
 }
@@ -1157,6 +1164,14 @@ body .VPBackdrop {
   }
 }
 
+/* "On this page" links glide to the heading. VitePress snaps instantly for long jumps unless
+   the page itself asks for smooth scrolling (explicit scrollTo calls elsewhere stay instant). */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 /* ── 8. Respect "reduce motion" ──────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
 
@@ -1170,5 +1185,142 @@ body .VPBackdrop {
   .ql-reveal {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ── 10. Home page: styles shared by the sections ───────────
+   The sections live in components/home/. Anything used by more than
+   one of them is here; the rest stays in each component. */
+.ql-home {
+  overflow-x: clip;
+  padding-bottom: 20px;
+}
+
+/* Gradient headings */
+.ql-home h2,
+.ql-home .title {
+  background: var(--ql-title);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 600;
+  text-align: center;
+}
+
+.ql-home h2 {
+  font-size: clamp(2rem, 4.4vw, 3.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  margin: 0 0 48px;
+  padding-bottom: 4px;
+}
+
+.ql-home h3 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+}
+
+.ql-home p {
+  color: var(--vp-c-text-2);
+}
+
+/* Page width and spacing between sections */
+.ql-home .wrap {
+  max-width: 1140px;
+  margin: 0 auto 120px;
+  padding: 0 20px;
+}
+
+@media (max-width: 860px) {
+  .ql-home .wrap {
+    margin-bottom: 80px;
+  }
+}
+
+/* Buttons (hero and call to action) */
+.ql-home .buttons {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.ql-home .btn {
+  position: relative;
+  overflow: hidden;
+  padding: 12px 26px;
+  border-radius: 99px;
+  font-size: 15px;
+  font-weight: 500;
+  transition: transform 0.25s var(--ql-ease);
+}
+
+.ql-home .btn:hover {
+  transform: translateY(-2px);
+}
+
+/* A single sheen sweeps across the main button on hover */
+.ql-home .btn.ql-pri::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  translate: -110% 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
+  transition: translate 0.7s var(--ql-ease);
+}
+
+.ql-home .btn.ql-pri:hover::after {
+  translate: 110% 0;
+}
+
+.ql-home .ghost {
+  background: var(--ql-glass);
+  color: var(--vp-c-text-1);
+  box-shadow: inset 0 0 0 1px var(--ql-line);
+}
+
+/* Small coloured file shapes (feature tiles and format chips) */
+.ql-home .c0 {
+  background: linear-gradient(160deg, #2b95e8, #005494);
+}
+
+.ql-home .c1 {
+  background: linear-gradient(160deg, #a9bbdc, #6a7fa8);
+}
+
+.ql-home .c2 {
+  background: linear-gradient(160deg, #35598c, #12294a);
+}
+
+.ql-home .c3 {
+  background: linear-gradient(160deg, #6cc0f0, #1f78bd);
+}
+
+/* Used by the Space key and the call-to-action logo: a light that travels around an edge.
+   --ang is a typed property so the browser can animate the angle. */
+@property --ang {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes home-spin {
+  to {
+    --ang: 360deg;
+  }
+}
+
+/* A soft band of light sweeping across a button */
+@keyframes home-sheen {
+  0% {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+
+  38%,
+  100% {
+    transform: translateX(400%) skewX(-18deg);
   }
 }

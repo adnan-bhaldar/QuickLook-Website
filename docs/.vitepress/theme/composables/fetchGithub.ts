@@ -15,20 +15,20 @@ interface Saved<T> { time: number; data: T }
 
 // Browser storage can be missing or blocked (private windows), so every use is wrapped.
 function readSaved<T>(key: string): Saved<T> | null {
-    try {
-        const raw = localStorage.getItem(key)
-        return raw ? (JSON.parse(raw) as Saved<T>) : null
-    } catch {
-        return null
-    }
+  try {
+    const raw = localStorage.getItem(key)
+    return raw ? (JSON.parse(raw) as Saved<T>) : null
+  } catch {
+    return null
+  }
 }
 
 function writeSaved<T>(key: string, data: T) {
-    try {
-        localStorage.setItem(key, JSON.stringify({ time: Date.now(), data }))
-    } catch {
-        /* storage full or blocked: carry on without it */
-    }
+  try {
+    localStorage.setItem(key, JSON.stringify({ time: Date.now(), data }))
+  } catch {
+    /* storage full or blocked: carry on without it */
+  }
 }
 
 /**
@@ -40,33 +40,33 @@ function writeSaved<T>(key: string, data: T) {
  * so nobody gets stuck with an old, differently shaped answer (which shows up as `undefined`).
  */
 export function fetchGithub<T>(url: string, pick: (json: any) => T, isValid: (data: T) => boolean = () => true): Promise<T> {
-    const key = `ql:${url}`
-    const found = readSaved<T>(key)
-    const saved = found && isValid(found.data) ? found : null
+  const key = `ql:${url}`
+  const found = readSaved<T>(key)
+  const saved = found && isValid(found.data) ? found : null
 
-    if (saved && Date.now() - saved.time < FRESH_FOR) return Promise.resolve(saved.data)
+  if (saved && Date.now() - saved.time < FRESH_FOR) return Promise.resolve(saved.data)
 
-    const existing = running.get(key) as Promise<T> | undefined
-    if (existing) return existing
+  const existing = running.get(key) as Promise<T> | undefined
+  if (existing) return existing
 
-    const request = (async () => {
-        const controller = new AbortController()
-        const timer = setTimeout(() => controller.abort(), TIMEOUT)
-        try {
-            const res = await fetch(url, { signal: controller.signal })
-            if (!res.ok) throw new Error(`GitHub API returned ${res.status}`)
-            const data = pick(await res.json())
-            writeSaved(key, data)
-            return data
-        } catch (e) {
-            if (saved) return saved.data // an old answer beats no answer
-            throw e
-        } finally {
-            clearTimeout(timer)
-            running.delete(key)
-        }
-    })()
+  const request = (async () => {
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), TIMEOUT)
+    try {
+      const res = await fetch(url, { signal: controller.signal })
+      if (!res.ok) throw new Error(`GitHub API returned ${res.status}`)
+      const data = pick(await res.json())
+      writeSaved(key, data)
+      return data
+    } catch (e) {
+      if (saved) return saved.data // an old answer beats no answer
+      throw e
+    } finally {
+      clearTimeout(timer)
+      running.delete(key)
+    }
+  })()
 
-    running.set(key, request)
-    return request
+  running.set(key, request)
+  return request
 }

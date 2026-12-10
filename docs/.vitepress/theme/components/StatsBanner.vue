@@ -96,9 +96,34 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.stats-wrap { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 1.5rem 0; }
-@media (min-width: 640px) { .stats-wrap { grid-template-columns: repeat(4, 1fr); } }
-.stat { padding: 20px 12px; text-align: center; }
-.val { font-size: 32px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.25; color: var(--vp-c-text-1); }
-.lbl { font-size: 12.5px; color: var(--vp-c-text-2); }
+.stats-wrap {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 1.5rem 0;
+}
+
+@media (min-width: 640px) {
+  .stats-wrap {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.stat {
+  padding: 20px 12px;
+  text-align: center;
+}
+
+.val {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+  color: var(--vp-c-text-1);
+}
+
+.lbl {
+  font-size: 12.5px;
+  color: var(--vp-c-text-2);
+}
 </style>

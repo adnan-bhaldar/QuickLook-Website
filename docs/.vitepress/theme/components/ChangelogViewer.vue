@@ -1,47 +1,23 @@
 <template>
   <div class="changelog-wrap">
     <div v-if="loading" class="cl-loading">
-      <svg
-        class="spin"
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
+      <svg class="spin" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 12a9 9 0 1 1-6.219-8.56" />
       </svg>
       <span>Loading changelog...</span>
     </div>
 
     <div v-else-if="error" class="cl-error ql-card">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="10" />
         <line x1="12" y1="8" x2="12" y2="12" />
         <line x1="12" y1="16" x2="12.01" y2="16" />
       </svg>
-      <span
-        >Failed to load changelog.
-        <a
-          href="https://github.com/QL-Win/QuickLook/blob/master/CHANGELOG.md"
-          target="_blank"
-          >View on GitHub →</a
-        ></span
-      >
+      <span>Failed to load changelog.
+        <a href="https://github.com/QL-Win/QuickLook/blob/master/CHANGELOG.md" target="_blank">View on GitHub
+          →</a></span>
     </div>
 
     <div v-else class="cl-content vp-doc" v-html="renderedHtml" />
@@ -174,6 +150,7 @@ onMounted(async () => {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
