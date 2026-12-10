@@ -144,7 +144,7 @@
 import { ref, onMounted } from "vue";
 import { useRelease } from "../composables/useRelease";
 
-const { release, loading, fetchRelease, downloadLatestMsi } = useRelease();
+const { release, loading, fetchRelease, downloadLatest } = useRelease();
 
 const downloading = ref(false);
 const active = ref("store");
@@ -153,7 +153,7 @@ const toastMsg = ref("");
 
 async function handleDownload() {
   downloading.value = true;
-  await downloadLatestMsi();
+  await downloadLatest();
   downloading.value = false;
 }
 
@@ -181,11 +181,11 @@ const storeSteps = [
 const ghSteps = [
   {
     t: "Click Download",
-    d: "Hit the button below — it fetches the latest <code>.msi</code> directly from GitHub Releases.",
+    d: "Hit the button below — it fetches the latest <code>.exe</code> installer directly from GitHub Releases.",
   },
   {
     t: "Run the installer",
-    d: "Double-click the downloaded <code>.msi</code> and follow the wizard.",
+    d: "Double-click the downloaded <code>.exe</code> and follow the wizard.",
   },
   {
     t: "Done",

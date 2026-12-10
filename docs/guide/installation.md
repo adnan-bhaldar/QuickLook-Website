@@ -43,7 +43,7 @@ QuickLook only activates when Windows Explorer is in focus. It won't intercept S
 | Microsoft Store | Automatic, or open Store → _Get updates_          |
 | WinGet          | `winget upgrade QL-Win.QuickLook`                 |
 | Scoop           | `scoop update quicklook`                          |
-| GitHub          | Download the latest `.msi` from the Releases page |
+| GitHub          | Download the latest `.exe` from the Releases page |
 
 ## Uninstalling
 

@@ -34,10 +34,15 @@ function writeSaved<T>(key: string, data: T) {
 /**
  * `pick` turns GitHub's big response into the small object we need.
  * Only that small object is saved, so storage stays tiny.
+ *
+ * `isValid` checks a saved answer still has the shape the code expects. If we change what
+ * `pick` returns later, answers saved by the old code fail this check and are thrown away,
+ * so nobody gets stuck with an old, differently shaped answer (which shows up as `undefined`).
  */
-export function fetchGithub<T>(url: string, pick: (json: any) => T): Promise<T> {
+export function fetchGithub<T>(url: string, pick: (json: any) => T, isValid: (data: T) => boolean = () => true): Promise<T> {
     const key = `ql:${url}`
-    const saved = readSaved<T>(key)
+    const found = readSaved<T>(key)
+    const saved = found && isValid(found.data) ? found : null
 
     if (saved && Date.now() - saved.time < FRESH_FOR) return Promise.resolve(saved.data)
 

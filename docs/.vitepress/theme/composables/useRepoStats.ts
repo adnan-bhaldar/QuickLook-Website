@@ -54,7 +54,7 @@ async function fetchRepoStats(): Promise<RepoStats | null> {
   error.value = ''
 
   try {
-    stats.value = await fetchGithub(GITHUB_API, toStats)
+    stats.value = await fetchGithub(GITHUB_API, toStats, (s) => typeof s?.stars === 'number' && !!s?.starsFormatted)
     return stats.value
   } catch (e: any) {
     error.value = e.message
