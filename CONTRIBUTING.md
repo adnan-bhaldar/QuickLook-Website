@@ -21,7 +21,7 @@ Thank you for your interest in contributing! This guide will help you get starte
 1. **Fork** the repository
 2. **Clone** your fork
    ```bash
-   git clone https://github.com/adnan-bhaldar/QuickLook-Website.git
+   git clone https://github.com/YOUR_USERNAME/QuickLook-Website.git
    cd QuickLook-Website
    ```
 3. **Install** dependencies
