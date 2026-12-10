@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-  title: 'QuickLook',
+  title: 'QuickLook - Instant File Previews for Windows',
   description: 'Bring macOS Quick Look to Windows — instant file previews with Space.',
   lang: 'en-US',
   cleanUrls: true,
@@ -62,7 +62,7 @@ export default defineConfig({
     ['link', { href: 'https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap', rel: 'stylesheet' }],
     ['meta', { name: 'google-site-verification', content: 'MjSYSLZBMJL41aJfzFTW1eP8jC65mJ6yYx6e_9-Neq8' }],
     ['meta', { name: 'theme-color', content: '#0063af' }],
-    ['meta', { property: 'og:title', content: 'QuickLook — Instant File Previews for Windows' }],
+    ['meta', { property: 'og:title', content: 'QuickLook - Instant File Previews for Windows' }],
     ['meta', { property: 'og:description', content: 'Bring macOS Quick Look to Windows. Press Space to instantly preview images, videos, PDFs, code, and 300+ file formats — no app needed.' }],
     ['meta', { property: 'og:image', content: 'https://quicklookapp.vercel.app/og-image.png' }],
     ['meta', { property: 'og:url', content: 'https://quicklookapp.vercel.app' }],

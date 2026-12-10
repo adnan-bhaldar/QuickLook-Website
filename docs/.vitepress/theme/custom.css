@@ -1164,6 +1164,53 @@ body .VPBackdrop {
   }
 }
 
+/* ── Scrollbar: slim, rounded, with a blue gradient thumb ──── */
+/* Chrome, Edge, Safari. The transparent border makes the thumb float inside the track. */
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 4px solid transparent;
+  border-radius: 99px;
+  background-clip: padding-box;
+  background-image: linear-gradient(180deg, rgba(43, 149, 232, 0.55), rgba(0, 99, 175, 0.55));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  transition: background-color 0.2s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-image: linear-gradient(180deg, #2b95e8, #0063af);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-image: linear-gradient(180deg, #59b0f2, #1a7fcf);
+}
+
+/* Small scrolling areas (code blocks, search results) get a thinner one */
+pre::-webkit-scrollbar,
+.VPLocalSearchBox .results::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+/* Firefox */
+@supports (-moz-appearance: none) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(43, 149, 232, 0.6) transparent;
+  }
+}
+
 /* "On this page" links glide to the heading. VitePress snaps instantly for long jumps unless
    the page itself asks for smooth scrolling (explicit scrollTo calls elsewhere stay instant). */
 @media (prefers-reduced-motion: no-preference) {
