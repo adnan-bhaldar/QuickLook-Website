@@ -4,7 +4,7 @@
 
 # QuickLook Docs
 
-**Official homepage for QuickLook — macOS Quick Look for Windows.**
+**Official homepage and documentation for QuickLook — macOS Quick Look for Windows.**
 
 <br/>
 
@@ -12,7 +12,7 @@
 
 <br/>
 
-[![VitePress](https://img.shields.io/badge/VitePress-1.5-646cff?style=for-the-badge&logo=vite&logoColor=white)](https://vitepress.dev)
+[![VitePress](https://img.shields.io/badge/VitePress-1.6-646cff?style=for-the-badge&logo=vite&logoColor=white)](https://vitepress.dev)
 [![Vue](https://img.shields.io/badge/Vue-3-42b883?style=for-the-badge&logo=vue.js&logoColor=white)](https://vuejs.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38bdf8?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Vercel](https://img.shields.io/badge/Vercel-Deployed-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com)
@@ -22,106 +22,64 @@
 
 ---
 
+## ✨ What's inside
+
+- A glass-style home page with a live Space-key demo of QuickLook
+- Guides, feature pages and a plugin gallery
+- Live GitHub data: latest release, stars, forks and a changelog
+- Download buttons that fetch the latest `.exe` installer
+- Light and dark themes with a spreading-ring switch animation
+- Smooth page transitions, and a layout that works from phone to desktop
+
+---
+
 ## 🚀 Getting Started
+
+You need **Node.js 20 or newer**.
 
 ```bash
 # Install dependencies
 npm install
 
-# Start dev server
+# Start the dev server (hot reload)
 npm run docs:dev
 
 # Build for production
 npm run docs:build
 
-# Preview production build
+# Preview the production build
 npm run docs:preview
 ```
 
 ---
 
-## 📁 File Structure
+## 📁 Project layout
 
-```
-.
-├── .github/
-│   ├── ISSUE_TEMPLATE/
-│   │   ├── bug_report.md           # Bug report template
-│   │   ├── feature_request.md      # Feature request template
-│   │   └── ui_improvement.md       # UI/UX improvement template
-│   ├── workflows/
-│   │   └── labeler.yml             # Auto-label workflow
-│   ├── labeler.yml                 # Label rules config
-│   └── PULL_REQUEST_TEMPLATE.md    # PR template
-│
-├── docs/
-│   ├── .vitepress/
-│   │   ├── theme/
-│   │   │   ├── components/
-│   │   │   │   ├── ChangelogViewer.vue   # Fetches live changelog from GitHub
-│   │   │   │   ├── FeatureGrid.vue       # Features overview grid
-│   │   │   │   ├── FormatTable.vue       # Supported file formats table
-│   │   │   │   ├── HomeHero.vue          # Homepage hero with stats & CTA
-│   │   │   │   ├── InstallTabs.vue       # Installation method tabs
-│   │   │   │   ├── PluginCard.vue        # Plugin gallery cards
-│   │   │   │   ├── ShortcutRow.vue       # Keyboard shortcuts display
-│   │   │   │   └── StatsBanner.vue       # GitHub stars/forks stats
-│   │   │   ├── composables/
-│   │   │   │   ├── useRelease.ts         # Fetches latest GitHub release
-│   │   │   │   └── useRepoStats.ts       # Fetches repo stars & forks
-│   │   │   ├── custom.css               # Custom theme styles
-│   │   │   └── index.ts                 # Theme entry — registers components
-│   │   └── config.ts                    # VitePress site config
-│   │
-│   ├── features/
-│   │   ├── file-support.md          # Supported file formats
-│   │   ├── overview.md              # Features overview
-│   │   └── plugins.md               # Plugin system & gallery
-│   │
-│   ├── guide/
-│   │   ├── installation.md          # Installation guide
-│   │   ├── introduction.md          # What is QuickLook?
-│   │   └── quick-start.md           # Quick start guide
-│   │
-│   ├── resources/
-│   │   ├── changelog.md             # Live changelog (fetched from GitHub)
-│   │   ├── requirements.md          # System requirements
-│   │   └── troubleshooting.md       # Common issues & fixes
-│   │
-│   ├── public/
-│   │   ├── favicon.ico
-│   │   ├── og-image.png
-│   │   ├── favicon.webp
-│   │   └── logo.webp
-│   │
-│   └── index.md                     # Homepage
-│
-├── .gitignore
-├── package.json
-└── README.md
-```
+The full map of every folder and file is in **[file-structure.md](file-structure.md)**.
+
+In short: page text is in `docs/*.md`, the design is in `docs/.vitepress/theme/`, and the site settings are in `docs/.vitepress/config.ts`.
 
 ---
 
 ## 🛠️ Tech Stack
 
-| | Tool | Purpose |
-|---|---|---|
-| <img src="https://vitepress.dev/vitepress-logo-mini.svg" width="20"/> | [VitePress](https://vitepress.dev) | Static site generator |
-| <img src="https://vuejs.org/logo.svg" width="20"/> | [Vue 3](https://vuejs.org) | Component framework |
-| <img src="https://tailwindcss.com/favicons/favicon-32x32.png" width="20"/> | [Tailwind CSS v4](https://tailwindcss.com) | Utility-first CSS |
-| <img src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/24px.svg" width="20"/> | [Sora](https://fonts.google.com/specimen/Sora) | UI font |
-| <img src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/24px.svg" width="20"/> | [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) | Code font |
-| <img src="https://assets.vercel.com/image/upload/front/favicon/vercel/favicon.ico" width="20"/> | [Vercel](https://vercel.com) | Hosting & deployment |
+|                                                                                                 | Tool                                                               | Purpose               |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | --------------------- |
+| <img src="https://vitepress.dev/vitepress-logo-mini.svg" width="20"/>                           | [VitePress](https://vitepress.dev)                                 | Static site generator |
+| <img src="https://vuejs.org/logo.svg" width="20"/>                                              | [Vue 3](https://vuejs.org)                                         | Component framework   |
+| <img src="https://tailwindcss.com/favicons/favicon-32x32.png" width="20"/>                      | [Tailwind CSS v4](https://tailwindcss.com)                         | Utility-first CSS     |
+| <img src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/24px.svg" width="20"/>          | [Geist](https://fonts.google.com/specimen/Geist)                   | UI font               |
+| <img src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/24px.svg" width="20"/>          | [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) | Code font             |
+| <img src="https://assets.vercel.com/image/upload/front/favicon/vercel/favicon.ico" width="20"/> | [Vercel](https://vercel.com)                                       | Hosting & deployment  |
 
 ---
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please use the appropriate issue template.
+Contributions are welcome! Read **[CONTRIBUTING.md](CONTRIBUTING.md)** first, then use the right issue template:
 
-| Type | Link |
-|---|---|
-| 🐛 Bug report | [Report a bug](https://github.com/adnan-bhaldar/QuickLook-Website/issues/new?template=bug_report.md) |
-| 💡 Feature request | [Request a feature](https://github.com/adnan-bhaldar/QuickLook-Website/issues/new?template=feature_request.md) |
-| 🎨 UI improvement | [Suggest a UI improvement](https://github.com/adnan-bhaldar/QuickLook-Website/issues/new?template=ui_improvement.md) |
+| Type               | Link                                                                                                                 |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| 🐛 Bug report      | [Report a bug](https://github.com/adnan-bhaldar/QuickLook-Website/issues/new?template=bug_report.md)                 |
+| 💡 Feature request | [Request a feature](https://github.com/adnan-bhaldar/QuickLook-Website/issues/new?template=feature_request.md)       |
+| 🎨 UI improvement  | [Suggest a UI improvement](https://github.com/adnan-bhaldar/QuickLook-Website/issues/new?template=ui_improvement.md) |
