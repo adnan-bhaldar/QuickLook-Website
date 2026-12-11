@@ -68,7 +68,8 @@
           </div>
         </li>
       </ol>
-      <button @click="handleDownload" :disabled="downloading || loading" class="cta-link ql-pri">
+      <button @click="handleDownload" :disabled="downloading || loading || downloadState === 'started'"
+        class="cta-link ql-pri">
         <svg v-if="!downloading && !loading" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
           viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
           stroke-linejoin="round">
@@ -83,9 +84,11 @@
         {{
           downloading || loading
             ? "Fetching latest..."
-            : release
-              ? `Download ${release.tag}`
-              : "Download from GitHub"
+            : downloadState === 'started'
+              ? "Download started"
+              : release
+                ? `Download ${release.tag}`
+                : "Download from GitHub"
         }}
       </button>
     </div>
@@ -141,21 +144,20 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRelease } from '../composables/useRelease'
 import { ghSteps, pms, storeSteps, tabs } from '../data/install'
 
-const { release, loading, fetchRelease, downloadLatest } = useRelease()
+const { release, loading, downloadState, fetchRelease, downloadLatest } = useRelease()
 
-const downloading = ref(false)
+// The button spins while the file is being looked up and stops as soon as the download starts
+const downloading = computed(() => downloadState.value === 'preparing')
 const active = ref('store') // which tab is open
 const copied = ref('') // name of the package manager whose command was just copied
 const toastMsg = ref('')
 
-async function handleDownload() {
-  downloading.value = true
-  await downloadLatest()
-  downloading.value = false
+function handleDownload() {
+  downloadLatest()
 }
 
 onMounted(fetchRelease)

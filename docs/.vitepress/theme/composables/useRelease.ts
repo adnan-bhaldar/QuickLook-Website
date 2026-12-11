@@ -16,6 +16,8 @@ export interface Release {
 const release = ref<Release | null>(null)
 const loading = ref(false)
 const error = ref('')
+// What a download button should show: nothing, "preparing" (looking up the file) or "started"
+const downloadState = ref<'idle' | 'preparing' | 'started'>('idle')
 
 // Picks the installer we want out of GitHub's response.
 // Each release has several files (.exe, .msi, .zip, .7z, .appx); we want the .exe installer,
@@ -56,10 +58,22 @@ async function fetchRelease(): Promise<Release | null> {
   }
 }
 
+const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
+
 async function downloadLatest(): Promise<void> {
-  const latest = await fetchRelease()
+  if (downloadState.value !== 'idle') return // ignore double clicks
+
+  downloadState.value = 'preparing'
+  // At least 900 ms, so the animation is visible even when the release is already loaded
+  const [latest] = await Promise.all([fetchRelease(), wait(900)])
+
   // If GitHub could not be reached, send people to the releases page
   window.location.href = latest ? latest.url : RELEASES_PAGE
+
+  // The animation stops here: the browser has been handed the file
+  downloadState.value = 'started'
+  await wait(2200)
+  downloadState.value = 'idle'
 }
 
 export function useRelease() {
@@ -67,6 +81,7 @@ export function useRelease() {
     release,
     loading,
     error,
+    downloadState,
     fetchRelease,
     downloadLatest,
   }
