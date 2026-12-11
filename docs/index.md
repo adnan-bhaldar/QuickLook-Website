@@ -16,16 +16,16 @@ hero:
 features:
   - title: Instant Preview
     details: Previews open in milliseconds. No application launch, no wait time — just press Space and see your file.
-  - title: 50+ Formats
-    details: Images, video, audio, PDFs, source code, Office docs, archives and more — all supported natively.
+  - title: 300+ Formats
+    details: Images, RAW photos, video, audio, PDFs, source code, Office docs, archives and more — all supported natively.
   - title: Plugin Ecosystem
-    details: Extend with community-built plugins for 3D models, ePub, Office documents and beyond.
+    details: Extend with community-built plugins for Office documents, PDF, PostScript, CAD files and more.
   - title: Light & Dark Theme
     details: Follows your Windows system theme automatically. Crisp rendering on HiDPI and 4K displays.
   - title: Keyboard First
-    details: Navigate, zoom, full-screen and open files — entirely from the keyboard with customisable hotkeys.
+    details: Navigate, zoom, full-screen and open files — entirely from the keyboard.
   - title: Free & Open Source
-    details: GPL-3.0 licensed. No ads, no telemetry, no subscriptions. Community-driven since 2017.
+    details: GPL-3.0 licensed, open source and free. Community-driven development on GitHub.
 ---
 
 <HomeHero />

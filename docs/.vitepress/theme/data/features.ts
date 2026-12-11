@@ -7,7 +7,7 @@ export const features = [
     icon: '<bolt/><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
   },
   {
-    title: "100+ File Formats",
+    title: "300+ File Formats",
     desc: "Images, video, audio, PDF, code, archives and more — all handled natively.",
     icon: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
   },

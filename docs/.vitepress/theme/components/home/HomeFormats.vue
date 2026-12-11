@@ -1,7 +1,7 @@
 <template>
   <section class="wrap">
     <h2>Preview anything</h2>
-    <p class="sub">100+ formats natively, infinitely more with plugins.</p>
+    <p class="sub">300+ formats natively, infinitely more with plugins.</p>
     <div class="chips">
       <span v-for="(f, i) in formatChips" :key="f" class="chip ql-reveal" :style="{ transitionDelay: i * 0.03 + 's' }">
         <s :class="'c' + (i % 4)" />{{ f }}

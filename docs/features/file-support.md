@@ -7,20 +7,24 @@ description: Complete list of file formats supported by QuickLook natively and v
 
 <span class="ql-badge">Features</span>
 
-QuickLook supports over **350+ file types natively**, with the plugin ecosystem extending coverage to virtually any format.
+QuickLook supports **300+ file types natively**, with the plugin ecosystem extending coverage to virtually any format.
 
 ## Supported Formats
 
 <FormatTable />
 
+::: info Where this list comes from
+The cards above show a few examples from each group, plus how many more are supported. The complete, up-to-date list (including every extension) is the official [SUPPORTED_FORMATS.md](https://github.com/QL-Win/QuickLook/blob/master/SUPPORTED_FORMATS.md). Video and audio support covers most common formats.
+:::
+
 ## Plugin-Extended Formats
 
-| Plugin | Formats |
-|---|---|
-| OfficeViewer | Word, Excel and PowerPoint, without Office installed |
-| PdfViewer-Native | `.pdf` (built on WebView2) |
-| PostScriptViewer | `.ps` `.eps` |
-| CADImport | `.dwg` `.dxf` `.plt` `.cgm` |
+| Plugin           | Formats                                              |
+| ---------------- | ---------------------------------------------------- |
+| OfficeViewer     | Word, Excel and PowerPoint, without Office installed |
+| PdfViewer-Native | `.pdf` (built on WebView2)                           |
+| PostScriptViewer | `.ps` `.eps`                                         |
+| CADImport        | `.dwg` `.dxf` `.plt` `.cgm`                          |
 
 All plugins are listed on the [Available Plugins](https://github.com/QL-Win/QuickLook/wiki/Available-Plugins) wiki page.
 
