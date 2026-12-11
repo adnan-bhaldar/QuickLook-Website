@@ -64,11 +64,11 @@ export default defineConfig({
     ['meta', { name: 'theme-color', content: '#0063af' }],
     ['meta', { property: 'og:title', content: 'QuickLook - Instant File Previews for Windows' }],
     ['meta', { property: 'og:description', content: 'Bring macOS Quick Look to Windows. Press Space to instantly preview images, videos, PDFs, code, and 300+ file formats — no app needed.' }],
-    ['meta', { property: 'og:image', content: 'https://quicklookapp.vercel.app/og-image.png' }],
+    ['meta', { property: 'og:image', content: 'https://quicklookapp.vercel.app/og-image.jpg' }],
     ['meta', { property: 'og:url', content: 'https://quicklookapp.vercel.app' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:image', content: 'https://quicklookapp.vercel.app/og-image.png' }],
+    ['meta', { name: 'twitter:image', content: 'https://quicklookapp.vercel.app/og-image.jpg' }],
   ],
 
   themeConfig: {
