@@ -64,6 +64,11 @@
           <span class="shine" aria-hidden="true" />
           Space
         </button>
+        <!-- Tells visitors the key works: keyboard on desktop, tap on touch screens -->
+        <p class="hint" aria-live="polite">
+          <span class="hint-key">Press <b>Space</b></span><span class="hint-tap">Tap the key</span>
+          to {{ open ? 'close' : 'open' }} the preview
+        </p>
       </div>
     </div>
   </section>
@@ -154,7 +159,7 @@ const scroll = useScrollParallax()
 .stage {
   --u: calc(100cqw / 1240);
   position: relative;
-  height: calc(720 * var(--u));
+  height: calc(770 * var(--u));
   text-align: left;
   font-size: calc(13 * var(--u));
   line-height: 1.5;
@@ -466,6 +471,37 @@ const scroll = useScrollParallax()
   opacity: 0.35;
 }
 
+/* The instruction under the key */
+.hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(712 * var(--u));
+  margin: 0;
+  text-align: center;
+  font-size: max(13px, calc(15 * var(--u)));
+  color: var(--vp-c-text-2);
+}
+
+.hint b {
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.hint-tap {
+  display: none;
+}
+
+@media (hover: none) {
+  .hint-key {
+    display: none;
+  }
+
+  .hint-tap {
+    display: inline;
+  }
+}
+
 /* A ring that spreads out from the key on every press */
 .ripple {
   position: absolute;
@@ -508,7 +544,12 @@ const scroll = useScrollParallax()
 @media (max-width: 700px) {
   .stage {
     --u: calc(100cqw / 900);
-    height: calc(690 * var(--u));
+    height: calc(740 * var(--u));
+  }
+
+  .hint {
+    top: calc(692 * var(--u));
+    font-size: max(13px, calc(22 * var(--u)));
   }
 
   .side {
