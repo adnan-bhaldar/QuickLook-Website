@@ -116,19 +116,25 @@
           <div v-for="pm in pms" :key="pm.n" class="pm-block">
             <p class="pm-name">{{ pm.n }}</p>
             <div class="code-wrap">
-              <button @click="copy(pm.code, pm.n)" class="copy-btn" :title="copied === pm.n ? 'Copied!' : 'Copy'">
-                <svg v-if="copied !== pm.n" xmlns="http://www.w3.org/2000/svg" width="13" height="13"
-                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <rect x="9" y="9" width="13" height="13" rx="2" />
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                </svg>
-                <svg v-else xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
-                  stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
+              <pre><span v-for="(line, i) in pm.code.split('\n')" :key="i" class="ln"><span class="ps">$</span><b>{{ line.split(' ')[0] }}</b> {{ line.slice(line.indexOf(' ') + 1) }}</span></pre>
+              <button @click="copy(pm.code, pm.n)" class="copy-btn" :class="{ done: copied === pm.n }"
+                :aria-label="`Copy ${pm.n} command`">
+                <!-- The two icons sit in the same spot and cross-fade, so the button never changes size -->
+                <span class="ic ic-copy">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                </span>
+                <span class="ic ic-tick">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+                <span class="lbl"><span class="l-copy">Copy</span><span class="l-done">Copied</span></span>
               </button>
-              <pre>{{ pm.code }}</pre>
             </div>
           </div>
         </div>
@@ -396,34 +402,179 @@ function copy(code: string, name: string) {
 .code-wrap {
   position: relative;
   border-radius: 14px;
-  padding: 14px 48px 14px 18px;
-  background: #030a14;
+  padding: 15px 108px 15px 18px;
+  background: #eef3fa;
+  color: #1b2b44;
+  box-shadow: inset 0 0 0 1px rgba(0, 60, 130, 0.12);
+  transition: box-shadow 0.25s var(--ql-ease), background-color 0.25s var(--ql-ease);
+}
+
+.code-wrap:hover {
+  box-shadow: inset 0 0 0 1px rgba(0, 99, 175, 0.45), 0 6px 22px -10px rgba(0, 99, 175, 0.5);
+}
+
+html.dark .code-wrap {
+  background: #0a1424;
+  color: #cfe3f7;
   box-shadow: inset 0 0 0 1px rgba(160, 190, 235, 0.14);
+}
+
+html.dark .code-wrap:hover {
+  box-shadow: inset 0 0 0 1px rgba(90, 160, 255, 0.45), 0 6px 22px -10px rgba(40, 120, 255, 0.55);
 }
 
 .vp-doc .code-wrap pre {
   margin: 0;
+  padding: 0;
   background: transparent;
-  color: #cfe3f7;
+  color: inherit;
   font-size: 13px;
-  line-height: 1.7;
+  line-height: 1.75;
   white-space: pre-wrap;
 }
 
+.ln {
+  display: block;
+}
+
+.ln b {
+  font-weight: 600;
+  color: #0063af;
+}
+
+html.dark .ln b {
+  color: #6db3ff;
+}
+
+.ps {
+  margin-right: 10px;
+  opacity: 0.4;
+  user-select: none;
+}
+
+/* Copy button: always visible, with a label so it clearly reads as a button */
 .copy-btn {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  padding: 6px;
-  border-radius: 8px;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px 6px 9px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 500;
   cursor: pointer;
-  opacity: 0.7;
-  transition: opacity 0.2s, background-color 0.2s;
+  color: #36506f;
+  background: rgba(0, 99, 175, 0.09);
+  box-shadow: inset 0 0 0 1px rgba(0, 99, 175, 0.16);
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s, transform 0.15s;
 }
 
 .copy-btn:hover {
+  background: rgba(0, 99, 175, 0.17);
+  color: #0063af;
+}
+
+.copy-btn:active {
+  transform: scale(0.95);
+}
+
+.copy-btn:focus-visible {
+  outline: 2px solid #3b8cff;
+  outline-offset: 2px;
+}
+
+html.dark .copy-btn {
+  color: #a9c4e6;
+  background: rgba(120, 170, 255, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(150, 190, 255, 0.18);
+}
+
+html.dark .copy-btn:hover {
+  background: rgba(120, 170, 255, 0.2);
+  color: #fff;
+}
+
+.ic {
+  display: grid;
+  grid-area: 1 / 1;
+}
+
+.ic-tick {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.ic-copy,
+.ic-tick {
+  transition: opacity 0.2s, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.copy-btn .ic {
+  grid-area: auto;
+  position: relative;
+  width: 14px;
+  height: 14px;
+}
+
+.copy-btn .ic-tick {
+  position: absolute;
+  left: 9px;
+}
+
+.lbl {
+  display: inline-grid;
+}
+
+.l-copy,
+.l-done {
+  grid-area: 1 / 1;
+  transition: opacity 0.2s;
+}
+
+.l-done {
+  opacity: 0;
+}
+
+.copy-btn.done {
+  color: #15803d;
+  background: rgba(34, 197, 94, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(34, 197, 94, 0.4);
+}
+
+html.dark .copy-btn.done {
+  color: #4ade80;
+}
+
+.copy-btn.done .ic-copy {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.copy-btn.done .ic-tick {
   opacity: 1;
-  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1);
+}
+
+.copy-btn.done .l-copy {
+  opacity: 0;
+}
+
+.copy-btn.done .l-done {
+  opacity: 1;
+}
+
+@media (max-width: 520px) {
+  .code-wrap {
+    padding-right: 18px;
+    padding-bottom: 52px;
+  }
+
+  .copy-btn {
+    top: auto;
+    bottom: 10px;
+  }
 }
 
 .toast {
