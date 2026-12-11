@@ -56,8 +56,8 @@ const statItems = computed(() => [
     l: "Forks",
   },
   {
-    v: "50+",
-    raw: 50,
+    v: "100+",
+    raw: 100,
     suffix: "+",
     decimals: 0,
     numeric: true,

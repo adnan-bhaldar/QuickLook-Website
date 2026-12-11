@@ -7,7 +7,7 @@ description: Complete list of file formats supported by QuickLook natively and v
 
 <span class="ql-badge">Features</span>
 
-QuickLook supports over **50 file types natively**, with the plugin ecosystem extending coverage to virtually any format.
+QuickLook supports over **350+ file types natively**, with the plugin ecosystem extending coverage to virtually any format.
 
 ## Supported Formats
 
@@ -17,8 +17,12 @@ QuickLook supports over **50 file types natively**, with the plugin ecosystem ex
 
 | Plugin | Formats |
 |---|---|
-| [QL-Office](https://github.com/QL-Win/QuickLook.Plugin.OfficeViewer/releases) | `.docx` `.xlsx` `.pptx` `.doc` `.xls` `.ppt` |
-| [QL-ePub](https://github.com/QL-Win/QuickLook.Plugin.EpubViewer/releases) | `.epub` |
+| OfficeViewer | Word, Excel and PowerPoint, without Office installed |
+| PdfViewer-Native | `.pdf` (built on WebView2) |
+| PostScriptViewer | `.ps` `.eps` |
+| CADImport | `.dwg` `.dxf` `.plt` `.cgm` |
+
+All plugins are listed on the [Available Plugins](https://github.com/QL-Win/QuickLook/wiki/Available-Plugins) wiki page.
 
 ## Format Not Listed?
 

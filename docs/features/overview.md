@@ -38,11 +38,13 @@ Comprehensive support for virtually every file type you'll encounter.
 
 ### Zoom & Navigation
 
-- **Zoom in/out** with `Scroll`
+- **Zoom images in/out** with `Scroll` (hold `Ctrl` to zoom PDFs)
 - **Reset zoom** with `Ctrl 0`
 - **Full screen** with `F11`
 - **Navigate images** in the same folder with `←` `→`
 - **Navigate PDF pages** with `↓` `↑` or `PgDn` `PgUp`
+- **Jump to the start or end** with `Home` `End`
+- **Rotate or pan 3D models** with left-click drag (rotate) or middle-click drag (pan)
 
 ### Keyboard Shortcuts
 
@@ -61,7 +63,6 @@ The community is actively working on new features. Check the [GitHub Discussions
 :::
 
 - Enhanced video player controls
-- Built-in Markdown rendering (no plugin needed)
 - Preview from the Desktop
 - Improved Office document fidelity
 
@@ -74,7 +75,7 @@ The community is actively working on new features. Check the [GitHub Discussions
 | Audio playback | ✅ | ❌ |
 | PDF multi-page | ✅ | Limited |
 | Code syntax highlight | ✅ | ❌ |
-| 3D model viewer | ✅ (plugin) | ❌ |
+| 3D model viewer | ✅ | ❌ |
 | Plugin ecosystem | ✅ | ❌ |
 | Full screen mode | ✅ | ❌ |
 | Open source | ✅ | ❌ |

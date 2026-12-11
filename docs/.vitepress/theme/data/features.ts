@@ -7,7 +7,7 @@ export const features = [
     icon: '<bolt/><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
   },
   {
-    title: "50+ File Formats",
+    title: "100+ File Formats",
     desc: "Images, video, audio, PDF, code, archives and more — all handled natively.",
     icon: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
   },
@@ -18,7 +18,7 @@ export const features = [
   },
   {
     title: "Plugin Ecosystem",
-    desc: "Extend with community plugins for 3D models, ePub, Office docs and more.",
+    desc: "Extend with community plugins for Office docs, PDF, CAD and more.",
     icon: '<path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/>',
   },
   {
@@ -31,4 +31,4 @@ export const features = [
     desc: "Fully operable from the keyboard. Remap any shortcut from the Settings panel.",
     icon: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M8 10h8"/><path d="M8 14h4"/>',
   },
-];
+  ];

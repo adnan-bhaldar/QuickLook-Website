@@ -22,5 +22,4 @@ export const ghSteps = [
 export const pms = [
   { n: '📦 WinGet', code: 'winget install QL-Win.QuickLook' },
   { n: '🥄 Scoop', code: 'scoop bucket add extras\nscoop install quicklook' },
-  { n: '🍫 Chocolatey', code: 'choco install quicklook' },
 ]

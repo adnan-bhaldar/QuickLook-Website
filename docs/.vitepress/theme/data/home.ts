@@ -14,9 +14,9 @@ export const fileExtensions = 'jpg mp4 pdf ts zip png mp3 docx md ttf heic mkv c
 
 // "Plugin ecosystem" feature tile: [name, file types it adds]
 export const featurePlugins = [
-  ['QL-Office', '.docx .xlsx'],
-  ['QL-ePub', '.epub'],
-  ['QL-3D / GLTF', '.stl .gltf'],
+  ['OfficeViewer', '.docx .xlsx'],
+  ['PdfViewer', '.pdf'],
+  ['CADImport', '.dwg .dxf'],
 ]
 
 // "Keyboard first" feature tile: [key, what it does]

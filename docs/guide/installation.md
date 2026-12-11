@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: Install QuickLook on Windows via Microsoft Store, GitHub, WinGet, Scoop or Chocolatey.
+description: Install QuickLook on Windows via Microsoft Store, GitHub, WinGet or Scoop.
 ---
 
 # Installation
@@ -19,6 +19,15 @@ description: Install QuickLook on Windows via Microsoft Store, GitHub, WinGet, S
 | **Architecture**     | x64 or ARM64                         |
 | **Disk Space**       | ~20 MB                               |
 | **.NET Runtime**     | Bundled — no separate install needed |
+
+## Which Version Should I Pick?
+
+| Version | Good to know |
+| --- | --- |
+| **Microsoft Store** | Updates automatically and runs sandboxed. Support for Open/Save dialogs is limited. |
+| **Installer (GitHub)** | Full functionality, including Open/Save dialogs. A portable option is available. |
+| **Scoop / WinGet** | Same as the installer, managed from the command line. |
+| **Nightly builds** | Experimental and may be unstable. Find them on the GitHub repository. |
 
 ## After Installing
 
