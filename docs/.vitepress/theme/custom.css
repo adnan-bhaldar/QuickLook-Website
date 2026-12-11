@@ -470,13 +470,9 @@ html.ql-scrolled .VPNav .VPNavBar:not(.has-sidebar) .wrapper>.container {
   transform: translateY(-2px);
 }
 
+/* VitePress's own footer is replaced by components/SiteFooter.vue (home page only) */
 .VPFooter {
-  border-top: 1px solid var(--ql-line);
-  background: transparent !important;
-}
-
-.VPFooter a:hover {
-  color: var(--vp-c-brand-1);
+  display: none !important;
 }
 
 /* ── Search box (VitePress's built-in local search) ───────── */
@@ -1240,7 +1236,21 @@ pre::-webkit-scrollbar,
    one of them is here; the rest stays in each component. */
 .ql-home {
   overflow-x: clip;
-  padding-bottom: 20px;
+}
+
+/* The last section sits close to the footer (VitePress adds its own 96px under the home page) */
+body .VPHome.VPHome {
+  margin-bottom: 0;
+}
+
+.ql-home>.wrap:last-child {
+  margin-bottom: 100px;
+}
+
+@media (max-width: 860px) {
+  .ql-home>.wrap:last-child {
+    margin-bottom: 72px;
+  }
 }
 
 /* Gradient headings */

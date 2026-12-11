@@ -40,7 +40,7 @@ quicklook-website/
     ├── public/                   # Served as-is from the site root
     │   ├── favicon.ico / favicon.webp / logo.webp
     │   ├── preview.webp          # The photo shown in the demo and cards
-    │   ├── og-image.png          # Link preview image
+    │   ├── og-image.jpg          # Link preview image (1200x630)
     │   └── robots.txt
     │
     └── .vitepress/
@@ -67,6 +67,7 @@ quicklook-website/
             │   ├── FormatTable.vue       # File type groups
             │   ├── InstallTabs.vue       # Store / GitHub / WinGet tabs
             │   ├── PluginCard.vue        # Plugin cards
+            │   ├── SiteFooter.vue        # Floating footer pill (home page only)
             │   ├── ShortcutRow.vue       # Keyboard shortcut list
             │   └── StatsBanner.vue       # GitHub stars, forks, formats, price
             │

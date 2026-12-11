@@ -1,9 +1,14 @@
 <template>
-  <Layout />
+  <Layout>
+    <template #layout-bottom>
+      <SiteFooter />
+    </template>
+  </Layout>
 </template>
 
 <script setup lang="ts">
 import DefaultTheme from 'vitepress/theme'
+import SiteFooter from './components/SiteFooter.vue'
 import { useHeaderScroll } from './composables/useHeaderScroll'
 import { useMenuDismiss } from './composables/useMenuDismiss'
 import { usePointerGlow } from './composables/usePointerGlow'
