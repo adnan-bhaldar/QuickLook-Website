@@ -4,8 +4,7 @@
       :style="{ transitionDelay: i * 0.05 + 's' }">
       <div class="fmt-top">
         <div class="fmt-icon ql-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" v-html="cat.icon" />
+          <component :is="cat.icon" :size="20" :stroke-width="2" color="white" />
         </div>
         <!-- Total number of types in this group (shown + "more"); video and audio only list examples -->
         <div class="fmt-count">

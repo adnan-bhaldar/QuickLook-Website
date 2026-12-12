@@ -3,8 +3,7 @@
     <a v-for="p in plugins" :key="p.name" :href="p.url" target="_blank" class="ql-card plugin-card ql-reveal"
       :style="{ transitionDelay: p.delay }">
       <div class="p-icon ql-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" v-html="p.icon" />
+        <component :is="p.icon" :size="22" :stroke-width="2" color="white" />
       </div>
       <div class="p-body">
         <div class="p-name">{{ p.name }}</div>

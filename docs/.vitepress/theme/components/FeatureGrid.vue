@@ -3,8 +3,7 @@
     <div class="ql-card feat-card ql-reveal" v-for="(f, i) in features" :key="i"
       :style="{ transitionDelay: i * 0.07 + 's' }">
       <div class="feat-icon ql-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" v-html="f.icon" />
+        <component :is="f.icon" :size="24" :stroke-width="2" color="white" />
       </div>
       <h3 class="feat-title">{{ f.title }}</h3>
       <p class="feat-desc">{{ f.desc }}</p>

@@ -14,12 +14,7 @@
       <div v-if="active === 'store'" class="ql-card tab-panel">
         <div class="panel-head">
           <div class="panel-icon ql-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
-              stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <path d="M16 10a4 4 0 0 1-8 0" />
-            </svg>
+            <ShoppingBag :size="26" :stroke-width="2" color="white" />
           </div>
           <div>
             <h3 class="panel-title">Microsoft Store</h3>
@@ -35,12 +30,7 @@
           </li>
         </ol>
         <a href="https://www.microsoft.com/store/apps/9nv4bs3l1h4s" target="_blank" class="cta-link ql-pri">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-            <polyline points="15 3 21 3 21 9" />
-            <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
+          <ExternalLink :size="18" :stroke-width="2" />
           Open in Microsoft Store
         </a>
       </div>
@@ -74,17 +64,8 @@
         </ol>
         <button @click="handleDownload" :disabled="downloading || loading || downloadState === 'started'"
           class="cta-link ql-pri">
-          <svg v-if="!downloading && !loading" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          <svg v-else xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="spin">
-            <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-          </svg>
+          <Download v-if="!downloading && !loading" :size="18" :stroke-width="2" />
+          <LoaderCircle v-else class="spin" :size="18" :stroke-width="2" />
           {{
             downloading || loading
               ? "Fetching latest..."
@@ -101,11 +82,7 @@
       <div v-else-if="active === 'cli'" class="ql-card tab-panel">
         <div class="panel-head">
           <div class="panel-icon ql-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
-              stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="4 17 10 11 4 5" />
-              <line x1="12" y1="19" x2="20" y2="19" />
-            </svg>
+            <Terminal :size="26" :stroke-width="2" color="white" />
           </div>
           <div>
             <h3 class="panel-title">Package Managers</h3>
@@ -121,17 +98,10 @@
                 :aria-label="`Copy ${pm.n} command`">
                 <!-- The two icons sit in the same spot and cross-fade, so the button never changes size -->
                 <span class="ic ic-copy">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="9" y="9" width="13" height="13" rx="2" />
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                  </svg>
+                  <Copy :size="14" :stroke-width="2" />
                 </span>
                 <span class="ic ic-tick">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
+                  <Check :size="14" :stroke-width="2.6" />
                 </span>
                 <span class="lbl"><span class="l-copy">Copy</span><span class="l-done">Copied</span></span>
               </button>
@@ -144,11 +114,7 @@
     <!-- Toast -->
     <Transition name="toast">
       <div v-if="toastMsg" class="toast">
-        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22c55e"
-          stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-          <polyline points="22 4 12 14.01 9 11.01" />
-        </svg>
+        <CircleCheck :size="15" :stroke-width="2" color="#22c55e" />
         {{ toastMsg }}
       </div>
     </Transition>
@@ -156,6 +122,7 @@
 </template>
 
 <script setup lang="ts">
+import { Check, CircleCheck, Copy, Download, ExternalLink, LoaderCircle, ShoppingBag, Terminal } from '@lucide/vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRelease } from '../composables/useRelease'
 import { ghSteps, pms, storeSteps, tabs } from '../data/install'
