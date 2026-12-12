@@ -245,6 +245,12 @@ html.ql-scrolled .VPNav .VPNavBar:not(.has-sidebar) .wrapper>.container {
   box-shadow: inset 0 0 0 1px var(--ql-line);
 }
 
+@media (max-width: 767px) {
+  .VPNavBarSearch .DocSearch-Button {
+    padding: 0;
+  }
+}
+
 .VPNavBar .VPMenu {
   background: var(--vp-c-bg-elv);
   border-radius: 18px;
