@@ -30,7 +30,7 @@ export const features = [
   },
   {
     title: "Keyboard First",
-    desc: "Fully operable from the keyboard. Remap any shortcut from the Settings panel.",
+    desc: "Fully operable from the keyboard, from opening a preview to closing it.",
     icon: Keyboard,
   },
   ];
