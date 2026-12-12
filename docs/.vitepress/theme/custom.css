@@ -946,12 +946,12 @@ body .VPBackdrop {
 /* Menu opened with the hamburger: a floating card under the header pill */
 @media (max-width: 767px) {
   body .VPNavScreen.VPNavScreen {
-    top: calc(var(--vp-nav-height) - 2px);
+    top: calc(var(--vp-nav-height) + 8px);
     right: 16px;
     bottom: auto;
     left: 16px;
     width: auto;
-    max-height: calc(100dvh - var(--vp-nav-height) - 12px);
+    max-height: calc(100dvh - var(--vp-nav-height) - 22px);
     padding: 0;
     border-radius: 28px;
     background: var(--vp-c-bg-elv);
