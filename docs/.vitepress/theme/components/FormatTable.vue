@@ -1,17 +1,24 @@
 <template>
   <div class="fmt-grid">
-    <div v-for="(cat, i) in cats" :key="i" class="ql-card fmt-card ql-reveal"
-      :style="{ transitionDelay: i * 0.06 + 's' }">
-      <div class="fmt-head">
+    <div v-for="(cat, i) in cats" :key="cat.name" class="ql-card fmt-card ql-reveal"
+      :style="{ transitionDelay: i * 0.05 + 's' }">
+      <div class="fmt-top">
         <div class="fmt-icon ql-icon">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white"
             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" v-html="cat.icon" />
         </div>
-        <div class="fmt-name">{{ cat.name }}</div>
+        <!-- Total number of types in this group (shown + "more"); video and audio only list examples -->
+        <div class="fmt-count">
+          <b>{{ cat.more !== undefined || cat.exts.length ? total(cat) : '' }}</b>
+          <span>{{ hasTotal(cat) ? 'types' : 'most formats' }}</span>
+        </div>
       </div>
+
+      <div class="fmt-name">{{ cat.name }}</div>
+
       <div class="fmt-exts">
         <code v-for="e in cat.exts" :key="e">{{ e }}</code>
-        <span v-if="cat.more" class="fmt-more">+{{ cat.more }} more</span>
+        <span v-if="cat.more" class="fmt-more">+{{ cat.more }}</span>
       </div>
     </div>
   </div>
@@ -23,14 +30,18 @@ import { cats } from '../data/formats'
 
 // Cards fade in as they scroll into view
 useReveal('.ql-reveal')
+
+// Video and audio have no "more" count (the official list only gives examples)
+const hasTotal = (cat: (typeof cats)[number]) => !['Video', 'Audio'].includes(cat.name)
+const total = (cat: (typeof cats)[number]) => (hasTotal(cat) ? cat.exts.length + (cat.more ?? 0) : '')
 </script>
 
 <style scoped>
 .fmt-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin: 1.25rem 0;
+  gap: 16px;
+  margin: 1.5rem 0;
 }
 
 @media (min-width: 640px) {
@@ -39,16 +50,45 @@ useReveal('.ql-reveal')
   }
 }
 
+/* One accent only (the brand blue). Premium here = restraint: hairlines, soft depth, tidy numbers. */
 .fmt-card {
-  padding: 18px;
+  position: relative;
+  overflow: hidden;
+  padding: 20px 20px 22px;
 }
 
-.fmt-head {
+/* Faint brand-blue light that fades in from the top edge on hover */
+.fmt-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(120% 70% at 50% -10%, var(--ql-spot), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s var(--ql-ease);
+}
+
+.fmt-card:hover::after {
+  opacity: 1;
+}
+
+body .fmt-card.fmt-card {
+  transition: transform 0.45s var(--ql-ease), box-shadow 0.45s var(--ql-ease), opacity 0.6s var(--ql-ease), translate 0.6s var(--ql-ease);
+}
+
+body .fmt-card.fmt-card:hover {
+  transform: translateY(-3px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ql-link) 38%, transparent), inset 0 1px 0 var(--ql-highlight), 0 24px 44px -26px var(--ql-glow);
+}
+
+.fmt-top {
+  position: relative;
+  z-index: 1;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 10px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 .fmt-icon {
@@ -57,25 +97,79 @@ useReveal('.ql-reveal')
   border-radius: 11px;
 }
 
-.fmt-name {
-  font-weight: 600;
-  font-size: 15px;
+/* The count: quiet label, strong number. Video and audio only say "most formats". */
+.fmt-count {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  line-height: 1;
 }
 
+.fmt-count b {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--vp-c-text-1);
+}
+
+.fmt-count span {
+  font-size: 12px;
+  color: var(--vp-c-text-3);
+}
+
+.fmt-count b:empty {
+  display: none;
+}
+
+.fmt-name {
+  position: relative;
+  z-index: 1;
+  margin: 18px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* A hairline between the title and the extensions gives the card a clear top and bottom */
 .fmt-exts {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ql-line);
 }
 
 .vp-doc .fmt-exts code {
-  font-size: 11px;
-  padding: 1px 6px;
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 8px;
+  color: var(--vp-c-text-2);
+  background: var(--ql-chip);
+  box-shadow: inset 0 0 0 1px var(--ql-line);
+  transition: color 0.3s, box-shadow 0.3s;
+}
+
+.fmt-card:hover .fmt-exts code {
+  color: var(--vp-c-text-1);
 }
 
 .fmt-more {
-  font-size: 11px;
-  color: var(--vp-c-text-3);
-  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 8px;
+  color: var(--ql-link);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .fmt-card.fmt-card:hover {
+    transform: none;
+  }
 }
 </style>
