@@ -81,8 +81,8 @@ export default defineConfig({
 
     nav: [
       { text: 'Home', link: '/' },
-      { text: 'Features', link: '/features/overview' },
       { text: 'Installation', link: '/guide/installation' },
+      { text: 'Features', link: '/features/overview' },
       {
         text: 'GitHub',
         items: [
